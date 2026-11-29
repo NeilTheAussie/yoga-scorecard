@@ -91,7 +91,9 @@ window.QUIZ_CONFIG={
   {k:"goal",multi:true,q:"What would make the biggest difference in the next 90 days?",opts:["More enquiries","More bookings","More enquiries turning into paying clients","Keeping clients for longer","Less time on messages and admin, more time training clients"]},
   {k:"block",multi:true,q:"What gets in the way right now?",opts:["Not enough time","The tech","Not knowing what to post","Selling feels awkward","Money for ads"]},
   {k:"cpa",q:"How much would you be happy to spend to get one new paying client?",hint:"Think about what a new client is worth to you over the months they stay.",opts:["Under £25","£25–£50","£50–£100","More than £100","Not sure yet"]},
-  {k:"smm",q:"Do you pay anyone for social media or marketing at the moment?",opts:["No","Yes, under £300 a month","Yes, £300–£700 a month","Yes, more than £700 a month"]}
+  {k:"smm",q:"Do you pay anyone for social media or marketing at the moment?",opts:["No","Yes, under £300 a month","Yes, £300–£700 a month","Yes, more than £700 a month"]},
+  {k:"ai",q:"Do you currently use AI to help with your business?",hint:"For example to write posts, reply to messages or plan programmes.",opts:["Yes","No"]},
+  {k:"aiTools",multi:true,showIf:{k:"ai",v:"Yes"},q:"Which AI tools do you use?",opts:["Claude","ChatGPT","Gemini","Other"]}
  ],
  boost:{
   goal:{"More enquiries":[4,9,1,2],"More bookings":[6,7,12],"More enquiries turning into paying clients":[5,6],"Keeping clients for longer":[8,12],"Less time on messages and admin, more time training clients":[3,10,6,12]},
