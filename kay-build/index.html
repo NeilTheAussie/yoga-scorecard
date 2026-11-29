@@ -204,7 +204,7 @@ The same as EF1, but it opens with their score and their top 3 priorities ({quiz
 <h4>13. Dashboard</h4>
 <p>Dashboard → add widgets for the Monday numbers in spec section 11.</p>
 <h4>14. Our sales account</h4>
-<p>Repeat steps 1–12 for "Client Engine – Sales" with the items in spec section 13 (custom values for Black Dragon AI Consulting, Kay's call calendar, S1–S4, and the WhatsApp template S-T1 from <code>sales/sales-page.md</code> section 4). Copy the S1 inbound webhook URL and give it to Neil (it goes in <code>site/pt/config.js</code>).</p>
+<p>Don't create a new account. Build the existing <strong>"Personal Trainers"</strong> sub-account using <a href="#sales">Part 1</a>.</p>
 <h4>15. Snapshots (after the Phase 5 test passes)</h4>
 <p>Agency view → Account Snapshots → Create New Snapshot. Make "Client Engine – PT v1" from the master. Then make "Client Engine – Engine v1": duplicate the master, blank the niche custom values, snapshot it. Tick all asset types listed in spec section 12.</p>
 <h4>16. Each new PT (until it's automatic)</h4>
@@ -546,18 +546,8 @@ Trigger: first Tuesday of the month. Contacts in "Lost" or no reply for 30+ days
 <p>Tick: workflows, calendars, pipelines, custom values, custom fields, forms, surveys, funnels, Conversation AI, WhatsApp templates, dashboards. When the master changes, refresh the snapshot and push the update to existing customers.</p>
 <hr />
 <h3>13. Our own sales account (separate sub-account)</h3>
-<p>The quiz in <code>site/pt/</code> is <strong>our</strong> recruitment quiz: the people taking it are PTs who might buy from us. Their answers go to a separate sub-account, "Client Engine – Sales", not to the master or any customer.</p>
-<p>Build it the same way (custom values for us, phone number, WhatsApp, Conversation AI), plus:</p>
-<ul>
-<li><strong>Calendar "Call with Kay":</strong> 20 minutes, Kay's hours. Link goes on the sales page.</li>
-<li><strong>Pipeline "PT sales":</strong> Quiz done → Watched demo → Call booked → Call held → Paid → Not now.</li>
-<li><strong>S1. Quiz lead (inbound webhook).</strong> Copy this webhook's URL into <code>site/pt/config.js</code> → <code>saveTo.webhookUrl</code>. Map name, email, phone, business, instagram, whatsapp_consent, score, top_priorities, addons_recommended, low_enquiries, niche. Steps: create contact, tag <code>pt-quiz</code>; WhatsApp template S-T1 (if consent) or SMS; email with their results and the demo link; day 1 nudge to watch the demo; day 2 offer a call with Kay; day 4 founding-offer reminder; final reminder the day before the deadline (12 December).</li>
-<li><strong>S2. Call booked with Kay.</strong> Confirmation and reminders 24h and 1h; no-show rebook.</li>
-<li><strong>S3. After the call.</strong> If not paid in 24h: a short recap with the payment links; deadline reminder.</li>
-<li><strong>S4. Paid.</strong> Triggered by Stripe payment (see <code>stripe/products.md</code>): tag <code>customer</code>, move to "Paid", start onboarding (create their sub-account from "PT v1", send the onboarding form and welcome).</li>
-<li><strong>Low-enquiry PTs</strong> (<code>low_enquiries</code> true): same flow, but the messages lead with the content add-on and local clients.</li>
-</ul>
-<p>Sales-account message text is in <code>sales/sales-page.md</code>, section 4.</p><p class="top"><a href="#toc">Back to contents</a></p></section><section id="words"><h2>Part 4: The words (PT pack)</h2><p class="lead">AI setter instructions, FAQs, every message M1–M35 and the WhatsApp templates T1–T8.</p><p>Everything PT-specific. The engine (<code>ghl/01-engine-spec.md</code>) refers to these by ID. In GoHighLevel, write placeholders as <code>{{custom_values.key}}</code> and <code>{{contact.first_name}}</code>. Below they're shortened to <code>{key}</code> and <code>{first_name}</code> for reading; paste them in the full form.</p>
+<p><strong>Replaced by <a href="#sales">Part 1</a>.</strong> Our sales account is the existing <strong>"Personal Trainers"</strong> sub-account. Don't create a separate "Client Engine – Sales" account.</p>
+<p class="top"><a href="#toc">Back to contents</a></p></section><section id="words"><h2>Part 4: The words (PT pack)</h2><p class="lead">AI setter instructions, FAQs, every message M1–M35 and the WhatsApp templates T1–T8.</p><p>Everything PT-specific. The engine (<code>ghl/01-engine-spec.md</code>) refers to these by ID. In GoHighLevel, write placeholders as <code>{{custom_values.key}}</code> and <code>{{contact.first_name}}</code>. Below they're shortened to <code>{key}</code> and <code>{first_name}</code> for reading; paste them in the full form.</p>
 <hr />
 <h3>1. Who this is for</h3>
 <p>Established, self-employed UK PTs (gym-based, employed, studio owners, online coaches, group trainers) who already get regular enquiries but lose some to slow replies and no follow-up. PTs with fewer than 5 enquiries a month are steered to the content add-on and local clients first.</p>
@@ -964,7 +954,7 @@ If you don't know an answer, say {owner_first_name} will reply personally, and s
 <li>Our sales page and demo: <code>sales/sales-page.md</code>.</li>
 <li>Seasonal deadline: 12 December (ready for the January rush).</li>
 </ul><p class="top"><a href="#toc">Back to contents</a></p></section><section id="onboard"><h2>Part 5: Onboarding each new PT</h2><p class="lead">From payment to live in 3 working days.</p><p>Target: live within 3 working days of payment, with no time from Neil or Kay beyond checking.</p>
-<h3>1. Onboarding form (GoHighLevel form in the Sales account, sent by S4)</h3>
+<h3>1. Onboarding form (GoHighLevel form in our sales account, "Personal Trainers", sent by S4)</h3>
 <p>Their answers fill the customer custom values in their new sub-account.</p>
 <ol>
 <li>Business name</li>
@@ -1100,14 +1090,14 @@ If you don't know an answer, say {owner_first_name} will reply personally, and s
 <p>Create a Stripe Payment Link for each founding option. Collect: name, email, phone, business name (custom field). Put the three links on the sales page and in the S3 "after the call" message.</p>
 <p>Test with a £1 product and refund it.</p>
 <h3>3. After payment: create their account</h3>
-<p>Goal: payment → new GoHighLevel sub-account from "Client Engine – PT v1" → onboarding form sent → tagged in our Sales account.</p>
+<p>Goal: payment → new GoHighLevel sub-account from "Client Engine – PT v1" → onboarding form sent → tagged in our sales account ("Personal Trainers").</p>
 <p>Check which route Neil's plan allows, in this order:</p>
 <ol>
 <li><strong>GoHighLevel SaaS mode</strong> (agency setting; plan-dependent). Stripe products are linked to a snapshot, and paying creates the sub-account automatically.</li>
-<li><strong>Agency API.</strong> A small serverless function (Vercel) receives Stripe's <code>checkout.session.completed</code> webhook, then calls GoHighLevel's agency API to create a location with the "PT v1" snapshot and posts to the Sales account's S4 webhook. Needs an agency-level API key, stored as a Vercel environment variable, never in the repo.</li>
+<li><strong>Agency API.</strong> A small serverless function (Vercel) receives Stripe's <code>checkout.session.completed</code> webhook, then calls GoHighLevel's agency API to create a location with the "PT v1" snapshot and posts to the "Personal Trainers" account's S4 webhook. Needs an agency-level API key, stored as a Vercel environment variable, never in the repo.</li>
 <li><strong>By hand</strong> (fallback): Stripe emails Neil; he creates the sub-account from the snapshot (2 minutes) and triggers onboarding.</li>
 </ol>
-<p>In every case: the Sales account's S4 workflow sends the welcome and the onboarding form.</p>
+<p>In every case: the "Personal Trainers" account's S4 workflow sends the welcome and the onboarding form.</p>
 <h3>4. Refunds and the guarantee</h3>
 <p>Guarantee: if more of their enquiries don't turn into booked consultations within 60 days, money back. Track each customer's "enquiries" and "chats booked" from the Monday numbers from day one so the guarantee can be checked fairly.</p><p class="top"><a href="#toc">Back to contents</a></p></section><section id="order"><h2>Part 7: Full build order and checks</h2><p class="lead">The whole job in phases, with how to check each one works.</p><p>Work top to bottom. Each phase lists who does it (Claude Code, Claude in Chrome, or Neil) and when it's done.</p>
 <p>Deadline: the PT founding offer closes <strong>12 December 2026</strong>. Phases 1–6 need to be done in the first week so the ads can run.</p>
@@ -1146,7 +1136,7 @@ If you don't know an answer, say {owner_first_name} will reply personally, and s
 <ul>
 <li>Conversation AI bot with the instructions and FAQs from the pack (pay-per-use).</li>
 <li>Workflows W1–W12 from <code>ghl/01-engine-spec.md</code>.</li>
-<li>Our own sales sub-account "Client Engine – Sales" (spec section 13), with the S1 inbound webhook. Copy the webhook URL into <code>site/pt/config.js</code> (<code>saveTo.webhookUrl</code>) and re-upload <code>config.js</code>, so every PT who finishes the quiz gets the WhatsApp or text follow-up from us.</li>
+<li>Our own sales account: the existing "Personal Trainers" sub-account (Part 1), with the S1 inbound webhook. Copy the webhook URL into <code>site/pt/config.js</code> (<code>saveTo.webhookUrl</code>) and re-upload <code>config.js</code>, so every PT who finishes the quiz gets the WhatsApp or text follow-up from us.</li>
 </ul>
 <p><strong>Done when:</strong> the full test in Phase 5 passes.</p>
 <hr />
