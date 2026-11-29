@@ -8,7 +8,7 @@ window.QUIZ_CONFIG={
 
  /* ===== Fill these in ===== */
  deadline:"12 December",
- next:{url:"",label:"Watch the 10-minute demo"},   /* sales page / demo link. Empty = "we'll send it" message */
+ next:{url:"offer/",label:"See how it works and the founding offer"},   /* sales page / demo link. Empty = "we'll send it" message */
  saveTo:{
   supabaseUrl:"",            /* e.g. https://xxxx.supabase.co */
   supabaseKey:"",            /* anon public key (safe here: the table is insert-only) */
@@ -130,7 +130,7 @@ window.QUIZ_CONFIG={
 
  offer:{
   title:"Founding offer: closes {deadline}",
-  points:["Set up before Christmas, so you're ready for the January rush.","Founding price, locked for life, for PTs who join by {deadline}.","Money-back guarantee: if more of your enquiries aren't turning into booked consultations within 60 days, you get your money back.","We run it all for you. Plus 3 live help sessions a week and our members' WhatsApp group."]
+  points:["Set up before Christmas, so you're ready for the January rush.","Founding price, locked for life, for PTs who join by {deadline}.","Money-back guarantee: if more of your enquiries aren't turning into booked consultations within 60 days, you get your money back.","We run it all for you. Plus 3 live help sessions a week and our members' WhatsApp group.","Bonus: learn to use Claude (AI) in your own business, with a weekly session, our playbook and templates."]
  },
  consentText:"I'm happy to be contacted by email and text about my results and the PT Client Engine. I can opt out at any time.",
  businessPlaceholder:"e.g. Flow Fitness Norwich"
