@@ -87,6 +87,16 @@ details p{margin:8px 0 0;font-size:16px}
 .vs .sub{display:block;font-size:12px;font-weight:600;opacity:.8}
 @media(max-width:520px){.vs th,.vs td{padding:10px 4px;font-size:13px}.vs thead th{font-size:12px}.vs th.lbl{width:40%}.vs .yes,.vs .no{width:26px;height:26px;font-size:14px}}
 .content-box{background:var(--navy);color:#fff;border-radius:16px;padding:clamp(20px,4vw,32px)}.content-box h2{color:#fff}.content-box p{color:#d7e2d9}.content-box ul.get li{border-top-color:#2a3a48}.content-box .tag2{display:inline-block;background:var(--lime);color:var(--limeink);font-weight:800;font-size:13px;border-radius:6px;padding:3px 10px;margin-bottom:10px}
+.kaybox{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--lime);border-radius:16px;padding:clamp(20px,4vw,34px)}
+.kaybox .tag2,.callcard .tag2{display:inline-block;background:var(--lime);color:var(--limeink);font-weight:800;font-size:13px;border-radius:6px;padding:3px 10px;margin-bottom:10px}
+.kaybox h2{font-size:clamp(24px,3.6vw,32px)}
+.kaygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:16px 0}
+.kaygrid h3{margin:0 0 6px;font-size:18px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+.kaygrid p{font-size:16px}.kaygrid ul.get{margin:0}.kaygrid ul.get li{font-size:15px;padding-top:8px;padding-bottom:8px}
+.kayend{font-size:18px;font-weight:500}
+.callcard{background:var(--card);border:3px solid var(--lime);border-radius:16px;padding:20px;margin-top:16px}
+.callcard h3{margin:0 0 4px;font-size:20px}
+@media(max-width:760px){.kaygrid{grid-template-columns:1fr}}
 .sticky{display:none}
 footer{padding:22px max(5vw,16px) 90px;font-size:13px;color:var(--dim)}
 @media(max-width:760px){.pillars,.plans{grid-template-columns:1fr}.addons{grid-template-columns:1fr}
@@ -103,16 +113,36 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(-
 <div class="hero"><div class="in">
  <h1>Never lose another client to a slow reply.</h1>
  <p>Every enquiry answered in seconds, booked, paid and followed up, and your clients brought back to rebook. We can even write your content and edit your reels. We set it up and run it for you. You just do the training.</p>
- <div class="cta-row"><a class="btn" href="#plans">See the founding offer</a><a class="btn ghost" id="callTop" href="#call">Talk to Kay</a></div>
+ <div class="cta-row"><a class="btn" data-call href="#call">Book your call with Kay</a><a class="btn ghost" href="#kay">Meet Kay</a></div>
  <div class="deadline">Founding places close 12 December: set up before Christmas, ready for the January rush.</div>
 </div></div>
 
-<section><div class="in">
+<section id="kay"><div class="in">
+ <div class="kaybox">
+  <span class="tag2">Meet Kay, co-founder</span>
+  <h2>"I was doing everything myself. Now my admin takes a couple of hours a week."</h2>
+  <div class="kaygrid">
+   <div><h3>Before</h3><p>I run Yoga by Kay, so I know what it's like trying to coach clients and answer messages at the same time. Not long ago I wasn't using AI in my business at all. Every reply, every chase and every booking was me, between sessions and in the evenings.</p></div>
+   <div><h3>What changed</h3><p>My business partner Neil builds AI systems for businesses. He helped me streamline the whole lot: replies, follow-ups, reminders and bookings, all running on their own.</p></div>
+   <div><h3>Now</h3><ul class="get">
+    <li>My admin is down to a couple of hours a week</li>
+    <li>I don't miss anyone. Every enquiry gets answered straight away</li>
+    <li>My ad spend works much harder, because the people it brings in don't slip through</li>
+    <li>I can see more clients, so I get paid more</li>
+   </ul></div>
+  </div>
+  <p class="kayend">So we built the same system for personal trainers, and we run it for you. On your call I'll show you it working on my phone, and tell you honestly if it's right for you.</p>
+  <a class="btn" data-call href="#call">Book your call with Kay</a>
+  <p class="note" style="color:inherit;opacity:.75;margin-top:12px">We'll add Kay's exact before-and-after numbers here as they come in. We never use made-up testimonials.</p>
+ </div>
+</div></section>
+
+<section id="how"><div class="in">
  <h2>How do you fill your diary without working harder?</h2>
  <div class="vs"><table>
   <thead><tr><th class="lbl" scope="col"><span class="sr" style="position:absolute;left:-9999px">What you get</span></th><th scope="col">Do it yourself</th><th scope="col">Hire a VA</th><th scope="col" class="us">PT Client Engine</th></tr></thead>
   <tbody><tr><th class="lbl" scope="row">Answers every enquiry in seconds, 24/7</th><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td class="us"><span class="yes" role="img" aria-label="Yes">✓</span></td></tr><tr><th class="lbl" scope="row">Follows up every lead automatically</th><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td class="us"><span class="yes" role="img" aria-label="Yes">✓</span></td></tr><tr><th class="lbl" scope="row">Books, takes payment and rebooks for you</th><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td class="us"><span class="yes" role="img" aria-label="Yes">✓</span></td></tr><tr><th class="lbl" scope="row">Brings clients back before they drift off</th><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td class="us"><span class="yes" role="img" aria-label="Yes">✓</span></td></tr><tr><th class="lbl" scope="row">Writes your content and edits your reels</th><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td class="us"><span class="yes" role="img" aria-label="Yes">✓</span></td></tr><tr><th class="lbl" scope="row">No salary, holidays or sick days</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td class="us"><span class="yes" role="img" aria-label="Yes">✓</span></td></tr><tr><th class="lbl" scope="row">No tech skills needed</th><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td class="us"><span class="yes" role="img" aria-label="Yes">✓</span></td></tr><tr><th class="lbl" scope="row">Teaches you to use AI in your business</th><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td class="us"><span class="yes" role="img" aria-label="Yes">✓</span></td></tr>
-  <tr class="cost"><th class="lbl" scope="row">Every month</th><td>£500+<span class="sub">+ your evenings</span></td><td>£1,300+<span class="sub">part-time</span></td><td class="us">£199<span class="sub">founding price</span></td></tr>
+  <tr class="cost"><th class="lbl" scope="row">Every month</th><td>£500+<span class="sub">+ your evenings</span></td><td>£1,300+<span class="sub">part-time</span></td><td class="us">A fraction<span class="sub">of either</span></td></tr>
   </tbody></table></div>
  <p class="note">VA cost is our estimate for about 20 hours a week at typical UK rates. Do-it-yourself cost is broken down below.</p>
 </div></section>
@@ -131,7 +161,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(-
   <div class="row" role="row"><div>When something stops working</div><div class="diy">It's on you. You spend your evenings on Google and YouTube trying to fix it, while enquiries go unanswered.</div><div class="us"><b>We fix it for you.</b> Message us and we sort it. You're never on your own: 3 live help sessions a week and a members' WhatsApp group for any question.</div></div>
   <div class="row" role="row"><div>Content to post every week</div><div class="diy">You write, film and edit it yourself, or pay a social media freelancer £250–£500 a month</div><div class="us"><b>We do it for you.</b> 12–20 video scripts a month, written for your clients, and your clips edited into reels. You just film between sessions.</div></div>
   <div class="row" role="row"><div>Learning to use AI in your business</div><div class="diy">YouTube and trial and error</div><div class="us"><b>Bonus:</b> weekly "Claude for your business" session, playbook and templates</div></div>
-  <div class="row total" role="row"><div>Every month</div><div>£500+, plus your evenings</div><div class="us">£199, founding price</div></div>
+  <div class="row total" role="row"><div>Every month</div><div>£500+, plus your evenings</div><div class="us">A fraction of that</div></div>
  </div>
  <p class="note">Tool prices are the providers' published monthly prices, converted to pounds; the time estimate is ours.</p>
 </div></section>
@@ -157,18 +187,9 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(-
    <li><b>Posts that bring enquiries</b>: each one asks people to comment or message you, and the system replies and books them in</li>
    <li><b>Weekly polls and story ideas</b> that show you exactly who wants training</li>
   </ul>
-  <p class="note" style="color:inherit;opacity:.85">A social media freelancer typically charges £250–£500 a month for this. Ours is a £99 add-on, and it's <b>free for 6 months on the 6-month founding plan</b>.</p>
-  <a class="btn" href="#plans">Get the 6-month plan</a>
+  <p class="note" style="color:inherit;opacity:.85">A social media freelancer typically charges £250–£500 a month for this. Ours costs a fraction of that, and it's <b>included free on our longer founding plan</b>. Kay will take you through it.</p>
+  <a class="btn" data-call href="#call">Ask Kay about content</a>
  </div>
-</div></section>
-
-<section style="padding-top:0"><div class="in">
- <h2>Why we built it</h2>
- <div class="story">
-  <p>"Not long ago I wasn't using AI in my business at all. I was doing everything myself: replying, chasing, sorting bookings. Neil helped me streamline the whole lot. Now my admin is a couple of hours a week, I don't miss anyone, my ad spend works much harder, and I can see more clients, so I get paid more."</p>
-  <b>Kay, Yoga by Kay, co-founder of the PT Client Engine</b>
- </div>
- <p class="note">We'll add Kay's exact numbers here as they come in. We never use made-up testimonials.</p>
 </div></section>
 
 <section style="padding-top:0"><div class="in">
@@ -183,24 +204,29 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(-
   <li><b>Bonus for members: the Engagement Playbook.</b> How to use polls, keyword stories and comment triggers to find out who wants training, then turn those people into booked consultations. Includes ready-made polls to post each week.</li>
   <li><b>Bonus:</b> learn to use Claude (AI) across your business, with a weekly session, our playbook and templates. Your answers become your "Business Brain", so it knows your business from day one.</li>
  </ul>
- <p><b>The maths:</b> one extra client, two sessions a week at about £40, is about £345 a month. That covers it nearly twice over, and you get your evenings back.</p>
+ <p><b>The maths:</b> one extra client, two sessions a week at about £40, is about £345 a month. That alone more than covers it, and you get your evenings back.</p>
 </div></section>
 
 <section id="plans" style="padding-top:0"><div class="in">
- <h2>Founding offer: closes 12 December</h2>
- <p>Price locked for life for PTs who join by 12 December, and set up before Christmas.</p>
- <div class="plans">
-  <div class="plan best"><span class="tag">Best value</span><h3>6 months upfront</h3><div class="price">£897</div><div class="was">£1,194</div><p>Everything above for 6 months, plus the content engine free for those 6 months (worth £594).</p><a class="btn" data-pay="six" href="#call">Choose 6 months</a></div>
-  <div class="plan"><h3>3 months upfront</h3><div class="price">£497</div><div class="was">£597</div><p>December to February, through the January rush. Then £199 a month.</p><a class="btn" data-pay="three" href="#call">Choose 3 months</a></div>
-  <div class="plan"><h3>Monthly</h3><div class="price">£199<small> /month</small></div><p>Founding price locked for life while you stay. Cancel any time.</p><a class="btn" data-pay="monthly" href="#call">Choose monthly</a></div>
+ <h2>Founding places close 12 December</h2>
+ <p>PTs who join by 12 December are set up before Christmas, ready for the January rush, and get our founding price, locked in for as long as they stay.</p>
+ <div class="callcard">
+  <h3>What happens on your 20-minute call</h3>
+  <ul class="get">
+   <li>Kay looks at your scorecard with you and shows you where clients are slipping through</li>
+   <li>You see the system working live on her phone: an enquiry answered, booked and followed up</li>
+   <li>She goes through the options and prices that fit your business, including a free 7-day trial if you'd rather see it working first</li>
+   <li>If it's not right for you, she'll tell you</li>
+  </ul>
+  <a class="btn" data-call href="#call">Book your call with Kay</a>
  </div>
  <div class="guar"><h3>Our guarantee</h3><p>If more of your enquiries aren't turning into booked consultations within 60 days, you get your money back.</p></div>
  <h3 style="margin-top:26px">Add-ons, if they fit</h3>
  <div class="addons">
-  <div class="addon"><b>Content engine <span>£99/mo</span></b><p>12–20 video scripts a month, plus your own clips edited into reels.</p></div>
-  <div class="addon"><b>Ads for your own clients <span>£79/mo</span></b><p>Lead ads to your quiz with a weekly report. Your ad spend is extra.</p></div>
-  <div class="addon"><b>Website <span>£49/mo</span></b><p>A simple site built from your details, with booking and your quiz in it.</p></div>
-  <div class="addon"><b>Local clients <span>from £149/mo</span></b><p>Men aged 35–60 near you, once your town has 6 PTs. Norwich first.</p></div>
+  <div class="addon"><b>Content engine</b><p>12–20 video scripts a month, plus your own clips edited into reels.</p></div>
+  <div class="addon"><b>Ads for your own clients</b><p>Lead ads to your quiz with a weekly report. Your ad spend is extra.</p></div>
+  <div class="addon"><b>Website</b><p>A simple site built from your details, with booking and your quiz in it.</p></div>
+  <div class="addon"><b>Local clients</b><p>Men aged 35–60 near you, once your town has 6 PTs. Norwich first.</p></div>
  </div>
 </div></section>
 
@@ -216,29 +242,25 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(-
 </div></section>
 
 <section class="final" id="call"><div class="in">
- <h2>Not sure yet? Talk it through with Kay.</h2>
- <p>20 minutes, no pressure. She'll look at your scorecard, show you it working, and tell you honestly if it's a fit. Not ready to commit? Ask about the 7-day free trial.</p>
+ <h2>Book your 20-minute call with Kay</h2>
+ <p>No pressure. She'll look at your scorecard, show you it working, and go through the options and founding prices. Not ready to commit? Ask about the 7-day free trial.</p>
  <div class="cta-row" id="callBox"></div>
 </div></section>
 
 <footer>PT Client Engine · Black Dragon AI Consulting Ltd, Norwich · Founding offer closes 12 December 2026.</footer>
-<div class="sticky"><a class="btn" href="#plans">Founding offer</a><a class="btn ghost" style="color:#fff" href="#call">Talk to Kay</a></div>
+<div class="sticky"><a class="btn" data-call href="#call">Book your call with Kay</a></div>
 
 <script>
 {
 /* ===== Fill these in ===== */
 const LINKS={
- call:"",      /* booking link for a call with Kay (GoHighLevel calendar) */
- six:"",       /* Stripe payment link: 6 months £897 */
- three:"",     /* Stripe payment link: 3 months £497 */
- monthly:"",   /* Stripe payment link: monthly £199 */
- trial:""      /* Stripe payment link: 7-day free trial */
+ call:"",      /* booking link for a call with Kay (GoHighLevel calendar or WhatsApp link) */
+ trial:""      /* optional: Stripe payment link for the 7-day free trial */
 };
 const box=document.getElementById("callBox");
 box.innerHTML=LINKS.call?`<a class="btn" href="${LINKS.call}">Book a call with Kay</a>`:`<p style="margin:0">Reply to the WhatsApp or email we sent with your results, and Kay will book you in.</p>`;
 if(LINKS.trial)box.insertAdjacentHTML("beforeend",`<a class="btn ghost" href="${LINKS.trial}">Start the 7-day free trial</a>`);
-if(LINKS.call)document.getElementById("callTop").href=LINKS.call;
-document.querySelectorAll("[data-pay]").forEach(a=>{const u=LINKS[a.dataset.pay];if(u)a.href=u});
+if(LINKS.call)document.querySelectorAll("[data-call]").forEach(a=>a.href=LINKS.call);
 }
 </script>
 </body>
