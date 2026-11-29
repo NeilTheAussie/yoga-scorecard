@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT Client Engine – Founding Offer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gym-floor direct, warm, honest; one PT talking to another
+   IDEA: a gym whiteboard comparison: "do it yourself" vs "we run it"
+   PICTURE: the side-by-side DIY vs Client Engine cost board, totals at the bottom
+   COLOUR and TYPE: navy #0f1d2b and lime #8bc34a from the quiz; Red Hat Display + Red Hat Text
+   LAYOUT: one 900px column, hero then comparison board, pillars, offer, guarantee, FAQ, sticky CTA on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0d151d);--card:light-dark(#fff,#15212c);--ink:light-dark(#0f1d2b,#eef2ee);--dim:light-dark(#5a6670,#a6b2bb);--line:light-dark(#dfe5dd,#26333f);--navy:#0f1d2b;--lime:#8bc34a;--limeink:#13210a;--soft:light-dark(#eef4e8,#1a2a1c);--red:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Red Hat Display",sans-serif}
+.top{background:var(--navy);color:#fff;padding:14px max(5vw,16px);font-weight:700}.top span{color:var(--lime)}
+.hero{background:var(--navy);color:#fff;padding:clamp(28px,6vw,64px) max(5vw,16px) clamp(36px,6vw,70px)}
+.in{max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:800}
+.hero p{font-size:19px;max-width:60ch;margin:0 0 20px;color:#d7e2d9}
+.btn{display:inline-block;background:var(--lime);color:var(--limeink);font-weight:700;text-decoration:none;border-radius:12px;padding:14px 22px;min-height:48px;border:0;font-size:17px}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.deadline{display:inline-block;margin-top:16px;font-size:15px;color:var(--lime);font-weight:700}
+section{padding:clamp(28px,5vw,56px) max(5vw,16px)}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 14px;max-width:68ch}
+.board{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}
+.row{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row>div{padding:12px 14px;font-size:15px}
+.row.head>div{font-weight:800;font-family:"Red Hat Display",sans-serif;font-size:16px}
+.row.head .us,.row .us{background:var(--soft)}
+.row .diy{color:var(--dim)}
+.row .us b{color:var(--ink)}
+.row.total>div{font-weight:800;font-size:18px;border-top:2px solid var(--ink)}
+.row.total .us{background:var(--lime);color:var(--limeink)}
+.note{font-size:14px;color:var(--dim);margin-top:10px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pillar .n{display:inline-flex;width:36px;height:36px;border-radius:50%;background:var(--lime);color:var(--limeink);font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.pillar h3{margin:0 0 6px;font-size:20px}
+.pillar p{font-size:15px;margin:0}
+.story{background:var(--card);border-left:5px solid var(--lime);border-radius:0 16px 16px 0;padding:20px 22px;margin-top:10px}
+.story p{font-size:18px}
+.story b{display:block;margin-top:6px;font-size:15px;color:var(--dim)}
+ul.get{list-style:none;padding:0;margin:14px 0}
+ul.get li{padding:10px 0 10px 34px;border-top:1px solid var(--line);position:relative}
+ul.get li::before{content:"✓";position:absolute;left:4px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--limeink);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.plan.best{border:3px solid var(--lime)}
+.plan .tag{align-self:flex-start;background:var(--lime);color:var(--limeink);font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px}
+.plan h3{margin:0;font-size:20px}
+.price{font-family:"Red Hat Display",sans-serif;font-size:40px;font-weight:800;line-height:1;white-space:nowrap}
+.price small{font-size:16px;font-weight:600;color:var(--dim)}
+.was{color:var(--dim);text-decoration:line-through;font-size:15px}
+.plan p{font-size:15px;margin:0}
+.plan .btn{margin-top:auto;text-align:center}
+.guar{background:var(--navy);color:#fff;border-radius:16px;padding:22px;margin-top:18px}
+.guar h3{margin:0 0 6px;color:var(--lime);font-size:22px}
+.guar p{margin:0;color:#d7e2d9}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+details p{margin:8px 0 0;font-size:16px}
+.addons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.addon{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.addon b{display:flex;justify-content:space-between;gap:8px}.addon b span{white-space:nowrap}
+.addon p{font-size:15px;margin:4px 0 0}
+.final{background:var(--navy);color:#fff;text-align:left}
+.final p{color:#d7e2d9}
+.sticky{display:none}
+footer{padding:22px max(5vw,16px) 90px;font-size:13px;color:var(--dim)}
+@media(max-width:760px){.pillars,.plans{grid-template-columns:1fr}.addons{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr 1fr}.row>div:first-child{grid-column:1/-1;font-weight:700;padding-bottom:0;background:none!important}
+ .row.head>div:first-child{display:none}
+ .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--navy);gap:10px;z-index:5}
+ .sticky .btn{flex:1;text-align:center}}
+a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top">PT Client <span>Engine</span></div>
+
+<div class="hero"><div class="in">
+ <h1>Never lose another client to a slow reply.</h1>
+ <p>Every enquiry answered in seconds, booked, paid and followed up, and your clients brought back to rebook. We set it up and run it for you. You just do the training.</p>
+ <div class="cta-row"><a class="btn" href="#plans">See the founding offer</a><a class="btn ghost" id="callTop" href="#call">Talk to Kay</a></div>
+ <div class="deadline">Founding places close 12 December: set up before Christmas, ready for the January rush.</div>
+</div></div>
+
+<section><div class="in">
+ <h2>Doing it yourself vs letting us run it</h2>
+ <p>You could piece this together yourself. Here's roughly what it takes.</p>
+ <div class="board" role="table" aria-label="Doing it yourself compared with the Client Engine">
+  <div class="row head" role="row"><div role="columnheader">What you need</div><div role="columnheader">Doing it yourself</div><div role="columnheader" class="us">PT Client Engine</div></div>
+  <div class="row" role="row"><div>Instant replies to Instagram and Facebook comments and DMs</div><div class="diy">ManyChat Pro, about £31 a month, set up by you</div><div class="us"><b>Included</b>, set up for you</div></div>
+  <div class="row" role="row"><div>Booking, payments, invoices, texts and follow-up sequences</div><div class="diy">GoHighLevel, about £77 a month, plus learning to build it</div><div class="us"><b>Included</b>, built and run for you</div></div>
+  <div class="row" role="row"><div>AI that answers enquiries and books them in</div><div class="diy">AI add-on, about £40–£77 a month</div><div class="us"><b>Included</b>, trained on your messages</div></div>
+  <div class="row" role="row"><div>WhatsApp business messaging</div><div class="diy">About £8 a month, plus Meta approval and set-up</div><div class="us"><b>Included</b>, templates approved for you</div></div>
+  <div class="row" role="row"><div>Setting it all up</div><div class="diy">Days of your evenings learning and building</div><div class="us"><b>Done for you.</b> A 10-minute form and about 20 minutes connecting accounts</div></div>
+  <div class="row" role="row"><div>Replying, chasing, reminding and rebooking</div><div class="diy">About 5 hours a week of your time (about £325 a month at a VA's rate)</div><div class="us"><b>Done automatically,</b> day and night</div></div>
+  <div class="row" role="row"><div>When something breaks</div><div class="diy">You fix it</div><div class="us"><b>We fix it.</b> 3 live help sessions a week and a members' WhatsApp group</div></div>
+  <div class="row" role="row"><div>Learning to use AI in your business</div><div class="diy">YouTube and trial and error</div><div class="us"><b>Bonus:</b> weekly "Claude for your business" session, playbook and templates</div></div>
+  <div class="row total" role="row"><div>Every month</div><div>About £500, plus your evenings</div><div class="us">£199, founding price</div></div>
+ </div>
+ <p class="note">Tool prices are the providers' published monthly prices, converted to pounds; the time estimate is ours. Want content too? A social media freelancer is typically £250–£500 a month; our content add-on is £99.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+ <h2>What changes for you</h2>
+ <div class="pillars">
+  <div class="pillar"><span class="n">1</span><h3>Never miss an enquiry</h3><p>Every DM, message, missed call and quiz gets an answer in seconds, in your voice, even at 9pm or mid-session. Like a receptionist who never sleeps.</p></div>
+  <div class="pillar"><span class="n">2</span><h3>Booked, paid, turning up</h3><p>Clients pay when they book, get reminders so they show up, and are asked to book the next session after every one. A diary that fills itself.</p></div>
+  <div class="pillar"><span class="n">3</span><h3>Clients who stay</h3><p>Renewal offers before a block runs out, reviews and referrals from happy clients, and quiet clients brought back. No more leaky bucket.</p></div>
+ </div>
+ <p style="margin-top:16px">Every Monday you get an email showing what came in, who booked, what you earned and who's due to renew.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+ <h2>Why we built it</h2>
+ <div class="story">
+  <p>"Not long ago I wasn't using AI in my business at all. I was doing everything myself: replying, chasing, sorting bookings. Neil helped me streamline the whole lot. Now my admin is a couple of hours a week, I don't miss anyone, my ad spend works much harder, and I can see more clients, so I get paid more."</p>
+  <b>Kay, Yoga by Kay, co-founder of the PT Client Engine</b>
+ </div>
+ <p class="note">We'll add Kay's exact numbers here as they come in. We never use made-up testimonials.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+ <h2>Everything in your Client Engine</h2>
+ <ul class="get">
+  <li>AI that answers every enquiry in seconds on WhatsApp, text, Instagram and Facebook, in your voice, and books your free chat</li>
+  <li>Follow-ups and reminders by text, WhatsApp and email, so nobody goes cold and no-shows get rebooked</li>
+  <li>Bookings and payments: your own booking link, payment when they book, automatic invoices, next session booked after every session</li>
+  <li>Keeping clients: progress check-ins, renewal offers, review and referral requests, win-back for clients who drift off</li>
+  <li>Monday numbers, sales training for your consultations, and your own scored quiz for clients</li>
+  <li>3 live help sessions a week and our members' WhatsApp group</li>
+  <li><b>Bonus:</b> learn to use Claude (AI) across your business, with a weekly session, our playbook and templates. Your answers become your "Business Brain", so it knows your business from day one.</li>
+ </ul>
+ <p><b>The maths:</b> one extra client, two sessions a week at about £40, is about £345 a month. That covers it nearly twice over, and you get your evenings back.</p>
+</div></section>
+
+<section id="plans" style="padding-top:0"><div class="in">
+ <h2>Founding offer: closes 12 December</h2>
+ <p>Price locked for life for PTs who join by 12 December, and set up before Christmas.</p>
+ <div class="plans">
+  <div class="plan best"><span class="tag">Best value</span><h3>6 months upfront</h3><div class="price">£897</div><div class="was">£1,194</div><p>Everything above for 6 months, plus the content engine free for those 6 months (worth £594).</p><a class="btn" data-pay="six" href="#call">Choose 6 months</a></div>
+  <div class="plan"><h3>3 months upfront</h3><div class="price">£497</div><div class="was">£597</div><p>December to February, through the January rush. Then £199 a month.</p><a class="btn" data-pay="three" href="#call">Choose 3 months</a></div>
+  <div class="plan"><h3>Monthly</h3><div class="price">£199<small> /month</small></div><p>Founding price locked for life while you stay. Cancel any time.</p><a class="btn" data-pay="monthly" href="#call">Choose monthly</a></div>
+ </div>
+ <div class="guar"><h3>Our guarantee</h3><p>If more of your enquiries aren't turning into booked consultations within 60 days, you get your money back.</p></div>
+ <h3 style="margin-top:26px">Add-ons, if they fit</h3>
+ <div class="addons">
+  <div class="addon"><b>Content engine <span>£99/mo</span></b><p>12–20 video scripts a month, plus your own clips edited into reels.</p></div>
+  <div class="addon"><b>Ads for your own clients <span>£79/mo</span></b><p>Lead ads to your quiz with a weekly report. Your ad spend is extra.</p></div>
+  <div class="addon"><b>Website <span>£49/mo</span></b><p>A simple site built from your details, with booking and your quiz in it.</p></div>
+  <div class="addon"><b>Local clients <span>from £149/mo</span></b><p>Men aged 35–60 near you, once your town has 6 PTs. Norwich first.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+ <h2>Questions</h2>
+ <details><summary>Do I need to be techy?</summary><p>No. We build and run it. You fill in a 10-minute form and spend about 20 minutes connecting your accounts, with a short video for each step.</p></details>
+ <details><summary>Will it sound like a robot?</summary><p>It learns from messages you've actually sent, so it sounds like you. You can read every chat and jump in any time.</p></details>
+ <details><summary>Do I need to buy any software?</summary><p>No. It all runs on our system. Claude Pro for the bonus sessions is optional, about £18 a month.</p></details>
+ <details><summary>I already use Calendly or a booking app.</summary><p>Your bookings move into the system so payment, reminders and rebooking all work together. One less thing to pay for.</p></details>
+ <details><summary>What if I don't get many enquiries?</summary><p>Then start with the content engine or local clients to get more people talking to you. We'll tell you honestly if it's not the right time.</p></details>
+ <details><summary>Can I cancel?</summary><p>Yes, monthly. The founding price stays yours for as long as you stay.</p></details>
+ <details><summary>Do you do my training programmes?</summary><p>No. Your training and coaching stay with you. We handle getting clients, keeping them, and the admin in between.</p></details>
+</div></section>
+
+<section class="final" id="call"><div class="in">
+ <h2>Not sure yet? Talk it through with Kay.</h2>
+ <p>20 minutes, no pressure. She'll look at your scorecard, show you it working, and tell you honestly if it's a fit. Not ready to commit? Ask about the 7-day free trial.</p>
+ <div class="cta-row" id="callBox"></div>
+</div></section>
+
+<footer>PT Client Engine · Black Dragon AI Consulting Ltd, Norwich · Founding offer closes 12 December 2026.</footer>
+<div class="sticky"><a class="btn" href="#plans">Founding offer</a><a class="btn ghost" style="color:#fff" href="#call">Talk to Kay</a></div>
+
+<script>
+{
+/* ===== Fill these in ===== */
+const LINKS={
+ call:"",      /* booking link for a call with Kay (GoHighLevel calendar) */
+ six:"",       /* Stripe payment link: 6 months £897 */
+ three:"",     /* Stripe payment link: 3 months £497 */
+ monthly:"",   /* Stripe payment link: monthly £199 */
+ trial:""      /* Stripe payment link: 7-day free trial */
+};
+const box=document.getElementById("callBox");
+box.innerHTML=LINKS.call?`<a class="btn" href="${LINKS.call}">Book a call with Kay</a>`:`<p style="margin:0">Reply to the WhatsApp or email we sent with your results, and Kay will book you in.</p>`;
+if(LINKS.trial)box.insertAdjacentHTML("beforeend",`<a class="btn ghost" href="${LINKS.trial}">Start the 7-day free trial</a>`);
+if(LINKS.call)document.getElementById("callTop").href=LINKS.call;
+document.querySelectorAll("[data-pay]").forEach(a=>{const u=LINKS[a.dataset.pay];if(u)a.href=u});
+}
+</script>
+</body>
+</html>
