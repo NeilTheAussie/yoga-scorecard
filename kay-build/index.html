@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT Client Engine – Full build guide for Kay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a builder's manual: exact, calm, step by step
+   IDEA: one long binder with tabbed parts and a contents page
+   PICTURE: the contents list with a one-line purpose for each part
+   COLOUR and TYPE: navy and lime from the sales page; Red Hat Display + Text
+   LAYOUT: 880px column, numbered parts, tables scroll sideways on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0d151d);--card:light-dark(#fff,#15212c);--ink:light-dark(#0f1d2b,#eef2ee);--dim:light-dark(#5a6670,#a6b2bb);--line:light-dark(#dfe5dd,#26333f);--navy:#0f1d2b;--lime:#8bc34a;--soft:light-dark(#eef4e8,#1a2a1c);--warn:light-dark(#fff4e0,#2b2214);--warnline:#e0a33a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.hd{background:var(--navy);color:#fff;padding:clamp(24px,5vw,48px) max(5vw,16px)}.in{max-width:880px;margin:0 auto}
+h1,h2,h3,h4{font-family:"Red Hat Display",sans-serif;line-height:1.2;text-wrap:balance}h1{font-size:clamp(28px,5vw,40px);margin:0 0 10px}
+.hd p{color:#d7e2d9;margin:0;max-width:64ch}.hd .meta{color:var(--lime);font-weight:700;font-size:14px;margin-top:12px}
+main{padding:8px max(5vw,16px) 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);margin-top:24px}
+section h2{font-size:clamp(22px,3.2vw,28px);margin:0 0 6px;padding-bottom:8px;border-bottom:3px solid var(--lime)}
+section h3{font-size:20px;margin:26px 0 8px}section h4{font-size:17px;margin:20px 0 6px}
+.lead{color:var(--dim);margin:6px 0 14px}p,li{max-width:74ch}
+table{border-collapse:collapse;font-size:14px;margin:10px 0 16px;display:block;overflow-x:auto;max-width:100%}
+th{text-align:left;background:var(--navy);color:#fff;padding:8px 10px;white-space:nowrap}td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top;min-width:120px}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em;word-break:break-word}
+pre{background:var(--navy);color:#eef2ee;padding:14px;border-radius:10px;overflow-x:auto;font-size:13px}pre code{background:none;color:inherit}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.toc{list-style:none;padding:0;margin:14px 0 0;counter-reset:p}.toc li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.toc a{font-weight:700;color:inherit;text-decoration-color:var(--lime);text-decoration-thickness:2px}.toc span{display:block;color:var(--dim);font-size:14px}
+.box{background:var(--soft);border-left:5px solid var(--lime);border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+.warn{background:var(--warn);border-left:5px solid var(--warnline);border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+.top{font-size:14px;margin-top:20px}.top a{color:var(--dim)}
+</style></head><body>
+<div class="hd"><div class="in"><h1>PT Client Engine: the full build guide</h1>
+<p>Everything needed to build the whole system in GoHighLevel and connect the rest, written so Kay can follow it step by step. Claude in Chrome can follow the same steps if you want help.</p>
+<div class="meta">Version 2 · 29 November 2026 · Founding places close 12 December</div></div></div>
+<main><div class="in">
+
+<section id="start"><h2>Read this first</h2>
+<h3>There are two kinds of account</h3>
+<ul>
+<li><b>"Personal Trainers"</b> is <b>our</b> sales account. PTs who might buy from us land here, from the Facebook ads and the quiz. Every message in it aims to book a call with Kay. Build this first (Part 1).</li>
+<li><b>A brand-new sub-account for every paying PT</b>, copied from a master template account. Build the master once (Parts 2–4), save it as the "PT v1" snapshot, and copy it for each new client (Parts 5–6).</li>
+</ul>
+<h3>Who does what</h3>
+<ul>
+<li><b>Kay:</b> builds in GoHighLevel using this guide: fields, tags, pipelines, calendars, workflows, messages and the AI setter. Then tests everything with her own phone number.</li>
+<li><b>Neil:</b> anything that costs money or needs his logins. That means buying phone numbers, the WhatsApp set-up, Stripe products and payment links, Supabase, adding Kay as a GHL user, and uploads to the website.</li>
+</ul>
+<div class="warn"><b>Rules:</b> ask Neil before buying anything, before messaging a real person, and before deleting anything. Never put prices in the sales-account messages or the ads: prices are given on Kay's call. Only send WhatsApp first messages to people who have agreed to them, using an approved template. Never use AI-generated people exercising.</div>
+<h3>Already done (29 November)</h3>
+<ul>
+<li>The Facebook lead ads are connected to "Personal Trainers", and leads are arriving tagged <code>fb leads</code> and <code>lead ad1/2/3</code>.</li>
+<li>In "Personal Trainers": all the sales tags, contact fields and custom values from Part 1, sections 2–4, are created. <code>Kay booking link</code> is a placeholder, so replace it once Kay's calendar exists.</li>
+<li>Live pages: the <a href="https://neiltheaussie.github.io/yoga-scorecard/pt/offer/">sales page</a>, the <a href="https://neiltheaussie.github.io/yoga-scorecard/pt/">PT quiz</a> and the <a href="https://neiltheaussie.github.io/yoga-scorecard/kay-call/">call script</a>.</li>
+</ul>
+<h3>Do these first</h3>
+<ol>
+<li>Neil adds Kay as a user in "Personal Trainers" (and later in the master account).</li>
+<li>Kay builds the "PT sales" pipeline and workflow S0 (Part 1). Email works straight away; texts work once Neil buys a number.</li>
+<li>Kay creates the "Call with Kay" calendar and sends Neil the link for the sales page buttons.</li>
+<li>Then the master client account (Parts 2–4).</li>
+</ol>
+</section>
+
+<section id="toc"><h2>Contents</h2><ul class="toc"><li><a href="#sales">Part 1: Our sales account (&quot;Personal Trainers&quot;)</a><span>Where our own PT leads land. Build this first: tonight&#x27;s Facebook leads are waiting for a follow-up.</span></li><li><a href="#steps">Part 2: The master client account, step by step</a><span>The account we copy for every paying PT. Follow these steps in order. Each one points to the detail in Part 3 (spec) and Part 4 (words).</span></li><li><a href="#spec">Part 3: The full spec (what to build)</a><span>Every custom value, field, tag, pipeline, calendar, workflow and template, with exact settings.</span></li><li><a href="#words">Part 4: The words (PT pack)</a><span>AI setter instructions, FAQs, every message M1–M35 and the WhatsApp templates T1–T8.</span></li><li><a href="#onboard">Part 5: Onboarding each new PT</a><span>From payment to live in 3 working days.</span></li><li><a href="#stripe">Part 6: Stripe and creating each new account</a><span>Payment links and how a payment turns into a new sub-account. Neil does anything that costs money.</span></li><li><a href="#order">Part 7: Full build order and checks</a><span>The whole job in phases, with how to check each one works.</span></li><li><a href="#db">Part 8: Saving quiz answers (Supabase)</a><span>One script Neil runs once so every quiz answer is saved.</span></li></ul></section>
+<section id="sales"><h2>Part 1: Our sales account (&quot;Personal Trainers&quot;)</h2><p class="lead">Where our own PT leads land. Build this first: tonight&#x27;s Facebook leads are waiting for a follow-up.</p><p>This replaces spec section 13. <strong>"Personal Trainers" (location ID AyqiqiZa7Tj3flrvEsMS) is OUR sales account.</strong> It holds PTs who might buy from us: Facebook lead-ad leads and quiz takers. It is NOT a template.</p>
+<p><strong>Every paying PT gets a brand-new sub-account</strong> created from the "PT v1" snapshot, which is built from the master account in <code>01-engine-spec.md</code> sections 1–12.</p>
+<p>The goal of every message in this account is to <strong>book a 20-minute call with Kay</strong>. Never put prices in messages. Kay gives prices on the call. Content is always described as an optional extra.</p>
+<hr />
+<h3>1. Lead sources</h3>
+<ul>
+<li><strong>Facebook lead ads</strong> (live since 29 Nov): campaigns "AI for personal Trainers AD-1" and "AD-2" on ad account 246078548290984. Meta sends the leads into this account through the Facebook integration, tagged <code>fb leads</code> + <code>lead ad1</code> / <code>lead ad2</code>.</li>
+<li><strong>PT quiz</strong> (<code>site/pt/</code>): sent by an inbound webhook (S1) once <code>saveTo.webhookUrl</code> is set in <code>site/pt/config.js</code>.</li>
+</ul>
+<h3>2. Custom values</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>offer_page</code></td>
+<td>https://neiltheaussie.github.io/yoga-scorecard/pt/offer/</td>
+</tr>
+<tr>
+<td><code>quiz_link</code></td>
+<td>https://neiltheaussie.github.io/yoga-scorecard/pt/</td>
+</tr>
+<tr>
+<td><code>kay_booking_link</code></td>
+<td>Kay's "Call with Kay" calendar link (to come)</td>
+</tr>
+<tr>
+<td><code>deadline</code></td>
+<td>12 December</td>
+</tr>
+<tr>
+<td><code>sender_name</code></td>
+<td>Kay</td>
+</tr>
+</tbody>
+</table>
+<h3>3. Custom fields (contact)</h3>
+<p>Quiz answers: <code>pt_segment</code>, <code>pt_focus</code>, <code>pt_gym</code>, <code>quiz_score</code>, <code>quiz_top_priorities</code>, <code>quiz_addons</code>, <code>pt_stage</code>, <code>enquiries_month</code>, <code>clients_month</code>, <code>pt_goals</code>, <code>pt_blockers</code>, <code>cost_per_client_ok</code>, <code>pays_social</code>, <code>uses_ai</code>, <code>ai_tools</code>, <code>local_clients</code>, <code>local_area</code>, <code>low_enquiries</code>.</p>
+<p>Sales tracking: <code>lead_ad</code>, <code>call_outcome</code> (Paid / Trial / Not now / No-show), <code>concern_type</code> (Circumstances / Other people / Themselves), <code>plan_chosen</code> (Monthly / 3 months / 6 months / Trial).</p>
+<h3>4. Tags</h3>
+<p><code>fb-lead</code>, <code>pt-quiz</code>, <code>contacted</code>, <code>call-booked</code>, <code>call-held</code>, <code>call-noshow</code>, <code>trial</code>, <code>customer</code>, <code>not-now</code>, <code>low-enquiries</code>, <code>do-not-contact</code>.</p>
+<h3>5. Pipeline "PT sales"</h3>
+<p>New lead → Contacted → Call booked → Call held → Trial → Paid → Not now.</p>
+<h3>6. Calendar "Call with Kay"</h3>
+<p>20 minutes, Kay's working hours, video call link, assigned to Kay's GHL user (Neil adds Kay as a user first). Questions on the booking form: business name, Instagram handle, "What's the one thing you'd most like help with?". Copy the link into <code>kay_booking_link</code> and into <code>LINKS.call</code> on the sales page (<code>site/pt/offer/index.html</code>).</p>
+<h3>7. Workflows</h3>
+<p>Every workflow stops if the contact has <code>do-not-contact</code> or <code>customer</code>, books a call, or replies. When someone replies, notify Kay by app push and email, and don't send the next automatic message.</p>
+<p><strong>S0. Facebook lead (NEW).</strong> Trigger: Facebook Lead Form Submitted (or tag <code>fb leads</code> added). Steps:
+- Add <code>fb-lead</code>, set <code>lead_ad</code> from the tag, create an opportunity in "New lead", and notify Kay.
+- Send SF1 by SMS and EF1 by email straight away. Only use WhatsApp if a consent tick is added to the lead form.
+- Day 1: SF2. Day 2: EF2. Day 4: SF3. 10 December: EF3 (deadline). 11 December: SF4 (last call).
+- If they book, move to "Call booked" and start S2.</p>
+<p><strong>S1. Quiz lead (inbound webhook).</strong> Same as S0, but uses their score (SQ1 and EQ1 instead of SF1 and EF1), tag <code>pt-quiz</code>, and maps every quiz answer into the fields above, including <code>uses_ai</code> and <code>ai_tools</code>. If <code>low_enquiries</code> is true, add <code>low-enquiries</code>, and the messages mention that we can help them get more enquiries too.</p>
+<p><strong>S2. Call booked.</strong> Confirmation SB1. Reminders 24 hours before (SB2) and 1 hour before (SB3). If they don't show: tag <code>call-noshow</code> and send SB4 with the rebooking link.</p>
+<p><strong>S3. After the call (Kay sets <code>call_outcome</code>).</strong>
+- Paid → S4.
+- Trial → tag <code>trial</code>. Send a day-5 message showing what the system has done so far.
+- Not now → tag <code>not-now</code>, record <code>concern_type</code>, and send recap SA1 within 24 hours. 10 December: SA2 deadline reminder. A month later: SA3 check-in.</p>
+<p><strong>S4. Paid.</strong> Trigger: Stripe payment or <code>call_outcome</code> = Paid. Steps:
+- Tag <code>customer</code> and move them to "Paid".
+- <strong>Create their new sub-account from the "PT v1" snapshot.</strong> GHL can do this automatically with the SaaS mode, or Neil creates it by hand until that's set up.
+- Send the onboarding form and the welcome message.</p>
+<h3>8. Messages (from Kay; no prices; always "book a call")</h3>
+<p><strong>SF1 (SMS, straight away)</strong>
+Hi {first_name}, it's Kay from the PT Client Engine. Thanks for getting in touch! Here's how we take admin and follow-up off your plate: {offer_page}. Grab a 20-min call with me and I'll show you it working: {kay_booking_link}</p>
+<p><strong>EF1 (email, straight away)</strong>
+Subject: Your PT Client Engine info
+Hi {first_name}. Thanks for your interest. I'm Kay, a coach myself. Not long ago I was doing every reply, chase and booking on my own. Now AI handles it, my admin takes a couple of hours a week, and I don't miss anyone. We set the same thing up for PTs and run it for you. Have a look here: {offer_page}. Then book a 20-minute call and I'll show you it working on my phone: {kay_booking_link}. Kay</p>
+<p><strong>SF2 (day 1)</strong>
+Hi {first_name}, Kay again. Quick question: when someone messages you while you're with a client, how long until they hear back? That's the gap we fix. 20 mins with me: {kay_booking_link}</p>
+<p><strong>EF2 (day 2)</strong>
+Subject: What PTs lose between sessions
+Most PTs lose clients without ever knowing it: a DM answered too late, an enquiry nobody chased, a client whose block ran out. Our system answers every enquiry in seconds, books them in, takes payment and brings clients back to rebook. Plus weekly calls with Neil and me on AI and sales. See how: {offer_page}. Book your call: {kay_booking_link}</p>
+<p><strong>SF3 (day 4)</strong>
+Hi {first_name}, the January rush starts in a few weeks. Founding places close on {deadline}, so we can set you up before Christmas. Want a quick call? {kay_booking_link}</p>
+<p><strong>EF3 (10 December)</strong>
+Subject: Founding places close on Friday
+A quick reminder: founding places close on {deadline}. Join by then and we set everything up before Christmas, ready for January. If it's not for you, no problem. Just ignore this. {kay_booking_link}</p>
+<p><strong>SF4 (11 December)</strong>
+Last one from me, {first_name}. Founding places close tomorrow. If you'd like a chat first, here's my diary: {kay_booking_link}. Kay</p>
+<p><strong>SQ1 (SMS, quiz)</strong>
+Hi {first_name}, it's Kay from the PT Client Engine. Thanks for doing the scorecard! You scored {quiz_score}%. Here's what we'd set up for you: {offer_page}. Book 20 mins with me and I'll show you it working: {kay_booking_link}</p>
+<p><strong>EQ1 (email, quiz)</strong>
+Subject: Your PT scorecard: {quiz_score}%
+The same as EF1, but it opens with their score and their top 3 priorities ({quiz_top_priorities}).</p>
+<p><strong>SB1:</strong> You're booked in with Kay on {appointment_date} at {appointment_time}. Here's the link to join: {meeting_link}. Have your diary and Instagram open and I'll show you where clients are slipping through.
+<strong>SB2 (24 hours before):</strong> Looking forward to our chat tomorrow at {appointment_time}! Kay
+<strong>SB3 (1 hour before):</strong> See you in an hour: {meeting_link}
+<strong>SB4 (no-show):</strong> Sorry we missed each other, {first_name}! Grab another time here: {kay_booking_link}</p>
+<p><strong>SA1 (recap within 24 hours):</strong> Great to chat, {first_name}. As promised, here's the page with everything on it: {offer_page}. Any questions, just reply here.
+<strong>SA2 (10 December):</strong> Just a heads-up: founding places close on {deadline}. Want me to hold one for you?
+<strong>SA3 (a month later):</strong> Hi {first_name}, how's January going? If enquiries are still slipping through, my diary's here: {kay_booking_link}</p>
+<h3>9. What Neil has to do (Claude can't)</h3>
+<ul>
+<li>Buy a UK phone number for this account, for texts and missed-call text-back. <strong>This costs money.</strong></li>
+<li>Choose the WhatsApp number and approve Meta's set-up ($10 a month per sub-account).</li>
+<li>Add Kay as a user in this sub-account.</li>
+<li>Get Kay's booking link, or set up the calendar for her once she's a user.</li>
+<li>Stripe: products and payment links (see <code>stripe/products.md</code>, but without prices on the sales page).</li>
+</ul>
+<h3>10. Order to build</h3>
+<ol>
+<li>Tags, custom fields and custom values. <strong>Done 29 Nov:</strong> all tags in section 4, fields in section 3 and values in section 2 are created. <code>Kay booking link</code> is a placeholder pointing at the sales page until Kay's calendar exists, so replace it then.</li>
+<li>The "PT sales" pipeline (Chrome).</li>
+<li>S0 with email first (works today), and SMS once the number is bought.</li>
+<li>Calendar and S2 once Kay is a user.</li>
+<li>S1 once the quiz webhook URL is in config.js.</li>
+<li>S3 and S4.</li>
+</ol><p class="top"><a href="#toc">Back to contents</a></p></section><section id="steps"><h2>Part 2: The master client account, step by step</h2><p class="lead">The account we copy for every paying PT. Follow these steps in order. Each one points to the detail in Part 3 (spec) and Part 4 (words).</p><p>For Kay (or Claude in Chrome). Work in a new tab. Log in at app.maximiseyourleads.com (Neil logs in himself if asked). Use <code>ghl/01-engine-spec.md</code> for what to build and <code>niches/pt/pack.md</code> for the words.</p>
+<p><strong>Rules:</strong> stop and ask Neil before buying anything (numbers, plans, add-ons), before sending any message to a real person, and before deleting anything. If a menu isn't where this says, search for its name in the sub-account; white-label menus can differ. Tick each step off in <code>PROGRESS.md</code> (or tell Neil) as you go.</p>
+<hr />
+<h4>1. Create the master sub-account</h4>
+<p>Agency view → Sub-Accounts → Create Sub-Account. Name "Client Engine – Kay (master)". UK, Europe/London, GBP. Use Kay's business details (ask Neil if any are missing).</p>
+<h4>2. Custom values</h4>
+<p>Sub-account → Settings → Custom Values. Create every key in spec section 1. Fill niche values from the pack (section 2) and Kay's customer values from Neil.</p>
+<h4>3. Custom fields</h4>
+<p>Settings → Custom Fields → Contact. Create the fields in spec section 2 with the types shown.</p>
+<h4>4. Tags</h4>
+<p>Contacts → Tags (or Settings → Tags). Create the tags in spec section 3.</p>
+<h4>5. Pipelines</h4>
+<p>Opportunities → Pipelines → Create. "Enquiries" and "Clients" with the stages in spec section 4.</p>
+<h4>6. Calendars</h4>
+<p>Calendars → Calendar settings → Create calendar. "Free chat" and "Session" as in spec section 5. Copy each booking link into <code>booking_link</code> and <code>session_booking_link</code>.</p>
+<h4>7. Phone number (ask Neil first: this costs money)</h4>
+<p>Settings → Phone Numbers → Add number → UK mobile. UK numbers need an address check before they're issued. Turn on missed-call text-back.</p>
+<h4>8. Payments</h4>
+<p>Payments → Integrations → connect Stripe (Kay logs in to her own Stripe). Payments → Products: single session, block of sessions, deposit, with Kay's prices. Turn on invoice reminders.</p>
+<h4>9. WhatsApp (ask Neil which number to use)</h4>
+<p>Settings → WhatsApp → connect. Then Settings → WhatsApp → Templates → Create Template, once for each of T1–T8 in the pack (section 6). Category as listed; language English (UK); fill in sample values; Create (this submits to Meta). Record each template's status.</p>
+<h4>10. Facebook, Instagram and email</h4>
+<p>Settings → Integrations → connect Facebook and Instagram (Kay logs in). Check the email sending settings.</p>
+<h4>11. AI setter</h4>
+<p>AI Agents → Conversation AI → create a bot. Choose the pay-per-use billing option, not a monthly plan (ask Neil if unsure). Channels: SMS, WhatsApp, Facebook, Instagram. Paste the instructions from the pack (section 5) and add each FAQ. Goal: book on the "Free chat" calendar. Test by messaging the number from Neil's phone (ask him to do it).</p>
+<h4>12. Workflows</h4>
+<p>Automation → Workflows → Create workflow → Start from scratch. Build W1–W15 from spec section 9, one at a time, naming each "W1 Social comment or DM" and so on. Paste message text from the pack (section 6) by its ID. Save each as Draft; publish only after Neil confirms the test in Phase 5.</p>
+<h4>13. Dashboard</h4>
+<p>Dashboard → add widgets for the Monday numbers in spec section 11.</p>
+<h4>14. Our sales account</h4>
+<p>Repeat steps 1–12 for "Client Engine – Sales" with the items in spec section 13 (custom values for Black Dragon AI Consulting, Kay's call calendar, S1–S4, and the WhatsApp template S-T1 from <code>sales/sales-page.md</code> section 4). Copy the S1 inbound webhook URL and give it to Neil (it goes in <code>site/pt/config.js</code>).</p>
+<h4>15. Snapshots (after the Phase 5 test passes)</h4>
+<p>Agency view → Account Snapshots → Create New Snapshot. Make "Client Engine – PT v1" from the master. Then make "Client Engine – Engine v1": duplicate the master, blank the niche custom values, snapshot it. Tick all asset types listed in spec section 12.</p>
+<h4>16. Each new PT (until it's automatic)</h4>
+<p>Agency view → Sub-Accounts → Create → load snapshot "Client Engine – PT v1". Fill customer values from their onboarding form. Buy their number (ask Neil). Send them the self-serve set-up steps from <code>onboarding/onboarding.md</code>. Check their WhatsApp templates show "Approved".</p><p class="top"><a href="#toc">Back to contents</a></p></section><section id="spec"><h2>Part 3: The full spec (what to build)</h2><p class="lead">Every custom value, field, tag, pipeline, calendar, workflow and template, with exact settings.</p><p>The master sub-account every customer is copied from. Everything here is niche-neutral: words, timings and message text come from custom values and from the niche pack (<code>niches/pt/pack.md</code> for PTs).</p>
+<p>Account: Maximise Your Leads white label (app.maximiseyourleads.com). Master sub-account name: "Client Engine – Kay (master)". Time zone Europe/London, country UK, currency GBP.</p>
+<hr />
+<h3>1. Custom values (Settings → Custom Values)</h3>
+<p>Every message and the AI setter refer to these. Two kinds:</p>
+<ul>
+<li><strong>Niche values:</strong> set once per niche snapshot (PT values are in the pack, section 2).</li>
+<li><strong>Customer values:</strong> filled from each customer's onboarding form.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Kind</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>business_name</code></td>
+<td>Customer</td>
+<td>Their business name</td>
+</tr>
+<tr>
+<td><code>owner_first_name</code></td>
+<td>Customer</td>
+<td>First name, as clients know them</td>
+</tr>
+<tr>
+<td><code>town</code></td>
+<td>Customer</td>
+<td>Town or area they work in</td>
+</tr>
+<tr>
+<td><code>location_line</code></td>
+<td>Customer</td>
+<td>Where sessions happen (gym, studio, online)</td>
+</tr>
+<tr>
+<td><code>main_offer</code></td>
+<td>Customer</td>
+<td>Their main package, in their words</td>
+</tr>
+<tr>
+<td><code>price_line</code></td>
+<td>Customer</td>
+<td>How they answer "how much?"</td>
+</tr>
+<tr>
+<td><code>tone</code></td>
+<td>Customer</td>
+<td>How they write (from onboarding)</td>
+</tr>
+<tr>
+<td><code>booking_link</code></td>
+<td>Customer</td>
+<td>Link to the free chat calendar</td>
+</tr>
+<tr>
+<td><code>session_booking_link</code></td>
+<td>Customer</td>
+<td>Link to the paid session calendar</td>
+</tr>
+<tr>
+<td><code>renewal_link</code></td>
+<td>Customer</td>
+<td>Payment link for their next block</td>
+</tr>
+<tr>
+<td><code>review_link</code></td>
+<td>Customer</td>
+<td>Their Google review link</td>
+</tr>
+<tr>
+<td><code>quiz_link</code></td>
+<td>Customer</td>
+<td>Their own scored quiz</td>
+</tr>
+<tr>
+<td><code>instagram_handle</code></td>
+<td>Customer</td>
+<td>Their Instagram handle</td>
+</tr>
+<tr>
+<td><code>trade_name</code></td>
+<td>Niche</td>
+<td>What they are, e.g. "personal trainer"</td>
+</tr>
+<tr>
+<td><code>first_step_name</code></td>
+<td>Niche</td>
+<td>The first booking, e.g. "free 20-minute chat"</td>
+</tr>
+<tr>
+<td><code>session_name</code></td>
+<td>Niche</td>
+<td>One appointment, e.g. "session"</td>
+</tr>
+<tr>
+<td><code>block_name</code></td>
+<td>Niche</td>
+<td>What clients buy, e.g. "block of sessions"</td>
+</tr>
+<tr>
+<td><code>client_word</code></td>
+<td>Niche</td>
+<td>"client"</td>
+</tr>
+<tr>
+<td><code>rebook_days</code></td>
+<td>Niche</td>
+<td>Days after an appointment before the rebook nudge</td>
+</tr>
+<tr>
+<td><code>renewal_trigger</code></td>
+<td>Niche</td>
+<td>Sessions left that triggers the renewal offer</td>
+</tr>
+<tr>
+<td><code>progress_days</code></td>
+<td>Niche</td>
+<td>Days between progress updates</td>
+</tr>
+<tr>
+<td><code>winback_days_1</code>, <code>winback_days_2</code>, <code>winback_days_3</code></td>
+<td>Niche</td>
+<td>Win-back timings</td>
+</tr>
+<tr>
+<td><code>quiet_days</code></td>
+<td>Niche</td>
+<td>Days with no booking before a client counts as gone quiet</td>
+</tr>
+<tr>
+<td><code>handover_line</code></td>
+<td>Niche</td>
+<td>What the setter says when handing to the owner</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>2. Custom fields (Settings → Custom Fields, contact)</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>quiz_score</code></td>
+<td>Number</td>
+<td>Quiz result</td>
+</tr>
+<tr>
+<td><code>quiz_goal</code></td>
+<td>Text</td>
+<td>Their main goal</td>
+</tr>
+<tr>
+<td><code>quiz_blocker</code></td>
+<td>Text</td>
+<td>What's stopped them before</td>
+</tr>
+<tr>
+<td><code>lead_source</code></td>
+<td>Dropdown: Quiz, Instagram, Facebook, WhatsApp, Missed call, Referral, Local leads, Other</td>
+<td>Monday numbers</td>
+</tr>
+<tr>
+<td><code>whatsapp_consent</code></td>
+<td>Checkbox</td>
+<td>Allowed to message first on WhatsApp</td>
+</tr>
+<tr>
+<td><code>sessions_bought</code></td>
+<td>Number</td>
+<td>Size of their current block</td>
+</tr>
+<tr>
+<td><code>sessions_left</code></td>
+<td>Number</td>
+<td>Drives renewal</td>
+</tr>
+<tr>
+<td><code>last_session_date</code></td>
+<td>Date</td>
+<td>Drives rebook and gone quiet</td>
+</tr>
+<tr>
+<td><code>next_session_date</code></td>
+<td>Date</td>
+<td>Drives "not booked in"</td>
+</tr>
+<tr>
+<td><code>client_start_date</code></td>
+<td>Date</td>
+<td>Progress and reviews</td>
+</tr>
+<tr>
+<td><code>health_flag</code></td>
+<td>Checkbox</td>
+<td>Mentioned injury or condition: owner handles personally</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3. Tags</h3>
+<p><code>lead-new</code>, <code>lead-quiz</code>, <code>lead-social</code>, <code>lead-missedcall</code>, <code>lead-local</code>, <code>wa-consent</code>, <code>chat-booked</code>, <code>chat-noshow</code>, <code>client-won</code>, <code>client-active</code>, <code>block-low</code>, <code>client-quiet</code>, <code>client-lapsed</code>, <code>review-asked</code>, <code>referral-asked</code>, <code>do-not-contact</code>, <code>handover-owner</code>.</p>
+<hr />
+<h3>4. Pipeline (Opportunities → Pipelines): "Enquiries"</h3>
+<p>New enquiry → Replied → Chat booked → Chat held → Client won → Lost.</p>
+<p>Second pipeline "Clients": Active → Block running low → Renewed → Gone quiet → Lapsed → Won back.</p>
+<hr />
+<h3>5. Calendars</h3>
+<table>
+<thead>
+<tr>
+<th>Calendar</th>
+<th>Purpose</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Free chat" (<code>first_step_name</code>)</td>
+<td>First booking for new enquiries</td>
+<td>20 min, 10 min buffer, 24h minimum notice, no payment, confirmation on</td>
+</tr>
+<tr>
+<td>"Session" (<code>session_name</code>)</td>
+<td>Paid appointments</td>
+<td>60 min (owner can change), payment at booking on, deposit or full price set per customer, Stripe</td>
+</tr>
+</tbody>
+</table>
+<p>Booking links go into <code>booking_link</code> and <code>session_booking_link</code>.</p>
+<hr />
+<h3>6. Payments (Payments)</h3>
+<ul>
+<li>Each customer connects <strong>their own</strong> Stripe account at onboarding, so client money goes straight to them.</li>
+<li>Products per customer: single session, block of sessions (their sizes), deposit. Created from their onboarding answers.</li>
+<li>Invoices: automatic, with text-to-pay. Unpaid reminders at 3 and 7 days.</li>
+</ul>
+<hr />
+<h3>7. Phone, WhatsApp and inboxes</h3>
+<ul>
+<li>UK number per customer (Settings → Phone Numbers). Missed-call text-back on.</li>
+<li>WhatsApp (Settings → WhatsApp): either their business number moved over, or a new number. About $10/month per account plus Meta message fees.</li>
+<li>Facebook and Instagram connected (Settings → Integrations) so comments and DMs reach the setter.</li>
+<li>Email: a sending domain or the white-label default.</li>
+</ul>
+<hr />
+<h3>8. AI setter (AI Agents → Conversation AI), pay-per-use</h3>
+<ul>
+<li>Channels: SMS, WhatsApp, Facebook, Instagram. Mode: auto-pilot, working hours 7am to 10pm, after hours it still replies.</li>
+<li>Goal: book the <code>first_step_name</code> using <code>booking_link</code>.</li>
+<li>Instructions and FAQs: the niche pack, section 5. They use custom values, so the same bot works for every customer.</li>
+<li>Health rule: if a message mentions injury, pain, a condition, pregnancy or medication, tag <code>handover-owner</code> and <code>health_flag</code>, send <code>handover_line</code>, and stop replying to that contact.</li>
+<li>Pricing: use the pay-per-use option, not the monthly AI Employee plan.</li>
+</ul>
+<hr />
+<h3>9. Workflows (Automation → Workflows)</h3>
+<p>Each workflow: trigger, then steps. Message text is in the niche pack, section 6, by ID (M1, M2...). Every message stops if the contact is tagged <code>do-not-contact</code>. WhatsApp steps only run if <code>whatsapp_consent</code> is ticked; otherwise use the SMS version.</p>
+<p><strong>W1. Social comment or DM</strong>
+Trigger: Instagram comment (keyword or any), Facebook comment, new DM. Steps: tag <code>lead-social</code>, <code>lead_source</code> = Instagram/Facebook; create opportunity "New enquiry"; reply with M1 in DM (the AI setter then takes over).</p>
+<p><strong>W2. Quiz completed (inbound webhook)</strong>
+Trigger: Inbound Webhook (for the customer's own client quiz). Map: name, email, phone, business, <code>quiz_score</code>, <code>quiz_goal</code>, <code>whatsapp_consent</code>, niche. Steps: create or update contact; tag <code>lead-quiz</code>; opportunity "New enquiry"; if <code>whatsapp_consent</code> → WhatsApp template T1, else SMS M2; email M3 with their results; wait 1 day, if not booked → M4; wait 2 days → M5; wait 4 days → M6; stop on booking.
+Note: this is for leads coming from the customer's own client quiz. Our recruitment quiz (<code>site/pt/</code>) feeds our own sales account instead (section 13).</p>
+<p><strong>W3. Missed call</strong>
+Trigger: missed call. Steps: SMS M7 within 1 minute; tag <code>lead-missedcall</code>.</p>
+<p><strong>W4. New enquiry not booked</strong>
+Trigger: opportunity created in "New enquiry". Steps: if no reply in 15 minutes during working hours → M8; day 1 → M9; day 3 → M10; day 7 → M11 then move to "Lost". Stop on booking or reply (the setter handles replies).</p>
+<p><strong>W5. Free chat booked</strong>
+Trigger: appointment booked on "Free chat". Steps: move to "Chat booked"; confirmation M12 (WhatsApp T2 if consent); reminder 24h M13; reminder 2h M14.</p>
+<p><strong>W6. Free chat no-show</strong>
+Trigger: appointment status no-show. Steps: tag <code>chat-noshow</code>; M15 straight away; day 2 M16.</p>
+<p><strong>W7. Client won</strong>
+Trigger: opportunity moved to "Client won" or first session payment received. Steps: tag <code>client-won</code>, <code>client-active</code>; set <code>client_start_date</code>; add to "Clients" pipeline "Active"; welcome M17; send <code>session_booking_link</code> if no session booked.</p>
+<p><strong>W8. Session booked and reminders</strong>
+Trigger: appointment booked on "Session". Steps: confirmation with receipt link; reminder 24h M18 (WhatsApp T3 if consent); if no-show → M19 with rebook link.</p>
+<p><strong>W9. After each session</strong>
+Trigger: appointment status showed. Steps: update <code>last_session_date</code>; minus 1 from <code>sessions_left</code>; wait 2 hours; if no future session booked → M20 (T4 if consent); wait <code>rebook_days</code>, still nothing booked → M21. If <code>sessions_left</code> ≤ <code>renewal_trigger</code> → tag <code>block-low</code>, move to "Block running low", run W10.</p>
+<p><strong>W10. Renewal</strong>
+Trigger: tag <code>block-low</code> added. Steps: M22 with <code>renewal_link</code> (T5 if consent); wait 3 days, not paid → M23; on payment → reset <code>sessions_left</code>, remove <code>block-low</code>, move to "Renewed".</p>
+<p><strong>W11. Progress, review and referral</strong>
+Trigger: <code>client_start_date</code> + <code>progress_days</code>, repeating. Steps: progress check-in M24. After the second progress check-in (about week 8), if no complaint → review ask M25 with <code>review_link</code>, tag <code>review-asked</code>; 7 days later → referral ask M26, tag <code>referral-asked</code>.</p>
+<p><strong>W12. Gone quiet and win-back</strong>
+Trigger: daily check, <code>last_session_date</code> older than <code>quiet_days</code> and no future session. Steps: tag <code>client-quiet</code>, move to "Gone quiet"; M27; after <code>winback_days_1</code> → M28 (T6 if consent); after <code>winback_days_2</code> → M29; after <code>winback_days_3</code> → M30, then tag <code>client-lapsed</code>. Stop on any booking; move to "Won back".</p>
+<p><strong>W13. Unpaid invoice</strong>
+Trigger: invoice due and unpaid. Steps: day 3 M31 with pay link; day 7 M32.</p>
+<p><strong>W14. Monday numbers</strong>
+Trigger: every Monday 7am. Steps: email the owner M33 with last week's numbers (see section 11). Text the owner a two-line summary M34.</p>
+<p><strong>W15. Old enquiries (monthly)</strong>
+Trigger: first Tuesday of the month. Contacts in "Lost" or no reply for 30+ days, not <code>do-not-contact</code>. Steps: M35 (WhatsApp only with consent and template T7).</p>
+<hr />
+<h3>10. WhatsApp templates</h3>
+<p>Text is in the niche pack, section 6 (T1–T8). Create them in Settings → WhatsApp → Templates; each is submitted to Meta automatically. Include them in snapshots. After loading a snapshot into a new account, check each template shows "Approved"; until then, the SMS versions are used.</p>
+<hr />
+<h3>11. Monday numbers</h3>
+<p>Last 7 days, compared with the week before:
+- New enquiries, by source
+- Replies sent by the AI setter, and average reply time
+- Free chats booked, held, no-shows
+- New clients won
+- Sessions booked and attended
+- Money taken, invoices unpaid
+- Renewals due and renewed
+- Clients gone quiet and won back</p>
+<p>Build as a GoHighLevel dashboard in the master (Dashboard → Add widget) using the tags, pipelines and custom fields above, and send the numbers in M33.</p>
+<hr />
+<h3>12. Snapshots (Agency → Account Snapshots)</h3>
+<table>
+<thead>
+<tr>
+<th>Snapshot</th>
+<th>Contents</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Client Engine – Engine v1"</td>
+<td>Everything, with niche values blanked</td>
+<td>Starting a new niche</td>
+</tr>
+<tr>
+<td>"Client Engine – PT v1"</td>
+<td>Everything, with PT niche values and PT messages</td>
+<td>Every new PT customer</td>
+</tr>
+</tbody>
+</table>
+<p>Tick: workflows, calendars, pipelines, custom values, custom fields, forms, surveys, funnels, Conversation AI, WhatsApp templates, dashboards. When the master changes, refresh the snapshot and push the update to existing customers.</p>
+<hr />
+<h3>13. Our own sales account (separate sub-account)</h3>
+<p>The quiz in <code>site/pt/</code> is <strong>our</strong> recruitment quiz: the people taking it are PTs who might buy from us. Their answers go to a separate sub-account, "Client Engine – Sales", not to the master or any customer.</p>
+<p>Build it the same way (custom values for us, phone number, WhatsApp, Conversation AI), plus:</p>
+<ul>
+<li><strong>Calendar "Call with Kay":</strong> 20 minutes, Kay's hours. Link goes on the sales page.</li>
+<li><strong>Pipeline "PT sales":</strong> Quiz done → Watched demo → Call booked → Call held → Paid → Not now.</li>
+<li><strong>S1. Quiz lead (inbound webhook).</strong> Copy this webhook's URL into <code>site/pt/config.js</code> → <code>saveTo.webhookUrl</code>. Map name, email, phone, business, instagram, whatsapp_consent, score, top_priorities, addons_recommended, low_enquiries, niche. Steps: create contact, tag <code>pt-quiz</code>; WhatsApp template S-T1 (if consent) or SMS; email with their results and the demo link; day 1 nudge to watch the demo; day 2 offer a call with Kay; day 4 founding-offer reminder; final reminder the day before the deadline (12 December).</li>
+<li><strong>S2. Call booked with Kay.</strong> Confirmation and reminders 24h and 1h; no-show rebook.</li>
+<li><strong>S3. After the call.</strong> If not paid in 24h: a short recap with the payment links; deadline reminder.</li>
+<li><strong>S4. Paid.</strong> Triggered by Stripe payment (see <code>stripe/products.md</code>): tag <code>customer</code>, move to "Paid", start onboarding (create their sub-account from "PT v1", send the onboarding form and welcome).</li>
+<li><strong>Low-enquiry PTs</strong> (<code>low_enquiries</code> true): same flow, but the messages lead with the content add-on and local clients.</li>
+</ul>
+<p>Sales-account message text is in <code>sales/sales-page.md</code>, section 4.</p><p class="top"><a href="#toc">Back to contents</a></p></section><section id="words"><h2>Part 4: The words (PT pack)</h2><p class="lead">AI setter instructions, FAQs, every message M1–M35 and the WhatsApp templates T1–T8.</p><p>Everything PT-specific. The engine (<code>ghl/01-engine-spec.md</code>) refers to these by ID. In GoHighLevel, write placeholders as <code>{{custom_values.key}}</code> and <code>{{contact.first_name}}</code>. Below they're shortened to <code>{key}</code> and <code>{first_name}</code> for reading; paste them in the full form.</p>
+<hr />
+<h3>1. Who this is for</h3>
+<p>Established, self-employed UK PTs (gym-based, employed, studio owners, online coaches, group trainers) who already get regular enquiries but lose some to slow replies and no follow-up. PTs with fewer than 5 enquiries a month are steered to the content add-on and local clients first.</p>
+<hr />
+<h3>2. Niche custom values</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>PT value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trade_name</code></td>
+<td>personal trainer</td>
+</tr>
+<tr>
+<td><code>first_step_name</code></td>
+<td>free 20-minute chat</td>
+</tr>
+<tr>
+<td><code>session_name</code></td>
+<td>session</td>
+</tr>
+<tr>
+<td><code>block_name</code></td>
+<td>block of sessions</td>
+</tr>
+<tr>
+<td><code>client_word</code></td>
+<td>client</td>
+</tr>
+<tr>
+<td><code>rebook_days</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>renewal_trigger</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>progress_days</code></td>
+<td>28</td>
+</tr>
+<tr>
+<td><code>winback_days_1</code></td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>winback_days_2</code></td>
+<td>42</td>
+</tr>
+<tr>
+<td><code>winback_days_3</code></td>
+<td>84</td>
+</tr>
+<tr>
+<td><code>quiet_days</code></td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>handover_line</code></td>
+<td>Thanks for telling me that. {owner_first_name} will message you personally about it, as it's important to get right.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3. Onboarding answers that fill customer values</h3>
+<p>Collected by the onboarding form (<code>onboarding/onboarding.md</code>): business name, first name, town, where they train people, main package and price as they'd say it, block sizes and prices, session length, working hours, Instagram handle, Google review link, three client results, five messages they've actually sent (for tone), anything the AI must never say.</p>
+<hr />
+<h3>4. Business types (used in the quiz and sales training)</h3>
+<p>Self-employed PT in a gym; employed PT at a gym or leisure centre; PT studio or private gym owner; online coach; small group or bootcamp trainer.</p>
+<hr />
+<h3>5. AI setter instructions (Conversation AI)</h3>
+<pre><code>You reply to people who've asked about training with {owner_first_name} at {business_name} in {town}. {owner_first_name} is a {trade_name}. Sessions happen at: {location_line}.
+
+How to write: {tone}. British English. 1 to 3 short sentences per message. One question at a time. No more than one emoji. Never sound like a bot or a salesperson.
+
+Your goal: find out what they want to achieve and what's stopped them before, then offer the {first_step_name} with {owner_first_name}: {booking_link}. If they're ready to start straight away, they can book a {session_name} here: {session_booking_link}.
+
+Prices: never invent prices. If asked, say: {price_line}. Main offer: {main_offer}.
+
+Never give exercise, diet or medical advice. If they mention an injury, pain, a medical condition, pregnancy or medication, reply with: {handover_line} Then stop replying.
+
+If they say they're not interested, thank them and stop. If they ask to stop messages, confirm and stop.
+
+If you don't know an answer, say {owner_first_name} will reply personally, and stop.
+</code></pre>
+<h4>FAQs (add each one in the bot)</h4>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How much is it?</td>
+<td>{price_line} The best way to see what would suit you is the {first_step_name}: {booking_link}</td>
+</tr>
+<tr>
+<td>Where do you train people?</td>
+<td>{location_line}</td>
+</tr>
+<tr>
+<td>What times are you available?</td>
+<td>Here are {owner_first_name}'s free times: {booking_link}</td>
+</tr>
+<tr>
+<td>I'm a complete beginner. Is that OK?</td>
+<td>Absolutely. Lots of {owner_first_name}'s clients started from scratch. The chat is the best place to talk it through.</td>
+</tr>
+<tr>
+<td>Do I need to be a gym member?</td>
+<td>{owner_first_name} will explain on the chat; it depends where you train.</td>
+</tr>
+<tr>
+<td>What happens on the free chat?</td>
+<td>20 minutes with {owner_first_name} on what you want and what's got in the way, and whether working together makes sense. No pressure.</td>
+</tr>
+<tr>
+<td>Can I cancel or move a session?</td>
+<td>Yes, using the link in your confirmation message, ideally with 24 hours' notice.</td>
+</tr>
+<tr>
+<td>Do you do online coaching?</td>
+<td>{owner_first_name} will let you know on the chat what options there are.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>6. Messages</h3>
+<p>SMS versions are used when there's no WhatsApp consent or before templates are approved. Keep SMS under 300 characters where possible. End marketing messages with "Reply STOP to opt out".</p>
+<h4>Getting the client</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Channel</th>
+<th>Text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>Instagram/Facebook DM</td>
+<td>Hi {first_name}, thanks for getting in touch! What are you hoping to get out of training? If it's easier, here's a 3-minute quiz that shows where you're at: {quiz_link}</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>SMS</td>
+<td>Hi {first_name}, it's {owner_first_name} from {business_name}. Thanks for doing the quiz! Your score's in your email. Fancy a {first_step_name} to talk it through? {booking_link}</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Email</td>
+<td>Subject: Your results, {first_name}. Body: thanks; their score and main goal; what {owner_first_name} usually suggests for people like them; the {first_step_name} link; sign-off from {owner_first_name}.</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>SMS/WhatsApp</td>
+<td>Hi {first_name}, did you get a chance to look at your results? Happy to go through them on a quick chat: {booking_link}</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>SMS/WhatsApp</td>
+<td>{first_name}, most people who did the quiz said the hardest part was {quiz_blocker}. That's exactly what the chat's for. Here's the link if it helps: {booking_link}</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>SMS</td>
+<td>Last one from me, {first_name}! If now's not the right time, no problem. The link's here whenever you're ready: {booking_link}. Reply STOP to opt out</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>SMS</td>
+<td>Hi, it's {owner_first_name} from {business_name}. Sorry I missed your call, I'm probably with a client. What can I help with? You can also book a {first_step_name} here: {booking_link}</td>
+</tr>
+<tr>
+<td>M8</td>
+<td>SMS/WhatsApp</td>
+<td>Hi {first_name}, just checking you got my message? What's the main thing you'd like help with?</td>
+</tr>
+<tr>
+<td>M9</td>
+<td>SMS/WhatsApp</td>
+<td>Hi {first_name}, here's {owner_first_name}'s booking link for a {first_step_name} if that's easier: {booking_link}</td>
+</tr>
+<tr>
+<td>M10</td>
+<td>SMS</td>
+<td>{first_name}, still thinking about it? Totally fine. Any questions I can answer?</td>
+</tr>
+<tr>
+<td>M11</td>
+<td>SMS</td>
+<td>I'll leave it there for now, {first_name}. If you'd like to chat later, just reply here. Reply STOP to opt out</td>
+</tr>
+<tr>
+<td>M12</td>
+<td>SMS/WhatsApp</td>
+<td>You're booked in, {first_name}! {first_step_name} with {owner_first_name} on {appointment.start_time}. See you then.</td>
+</tr>
+<tr>
+<td>M13</td>
+<td>SMS/WhatsApp</td>
+<td>Reminder: your {first_step_name} with {owner_first_name} is tomorrow at {appointment.start_time}. Need to move it? {reschedule_link}</td>
+</tr>
+<tr>
+<td>M14</td>
+<td>SMS</td>
+<td>See you in 2 hours, {first_name}!</td>
+</tr>
+<tr>
+<td>M15</td>
+<td>SMS</td>
+<td>Hi {first_name}, looks like we missed each other today. No problem, here's a link to pick a new time: {booking_link}</td>
+</tr>
+<tr>
+<td>M16</td>
+<td>SMS</td>
+<td>{first_name}, would a different day suit better? {booking_link}</td>
+</tr>
+</tbody>
+</table>
+<h4>Keeping the client</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Channel</th>
+<th>Text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M17</td>
+<td>SMS/WhatsApp</td>
+<td>Welcome aboard, {first_name}! Really looking forward to working with you. If you haven't yet, book your first {session_name} here: {session_booking_link}. Wear comfy kit and bring water.</td>
+</tr>
+<tr>
+<td>M18</td>
+<td>SMS/WhatsApp</td>
+<td>Reminder: your {session_name} with {owner_first_name} is tomorrow at {appointment.start_time}.</td>
+</tr>
+<tr>
+<td>M19</td>
+<td>SMS</td>
+<td>Missed you today, {first_name}, hope all's OK! Here's the link to rebook: {session_booking_link}</td>
+</tr>
+<tr>
+<td>M20</td>
+<td>SMS/WhatsApp</td>
+<td>Great work today, {first_name}! Want to book your next {session_name}? {session_booking_link}</td>
+</tr>
+<tr>
+<td>M21</td>
+<td>SMS/WhatsApp</td>
+<td>{first_name}, let's keep the momentum going. Your next {session_name}: {session_booking_link}</td>
+</tr>
+<tr>
+<td>M22</td>
+<td>SMS/WhatsApp</td>
+<td>{first_name}, you've got {contact.sessions_left} {session_name}s left. Want to lock in your next {block_name} so there's no gap? {renewal_link}</td>
+</tr>
+<tr>
+<td>M23</td>
+<td>SMS</td>
+<td>Just a nudge, {first_name}: here's the link for your next {block_name} whenever you're ready. {renewal_link}</td>
+</tr>
+<tr>
+<td>M24</td>
+<td>SMS/WhatsApp</td>
+<td>{first_name}, quick check-in from {owner_first_name}: how are you feeling compared with when you started? Anything you'd like to focus on next?</td>
+</tr>
+<tr>
+<td>M25</td>
+<td>SMS/WhatsApp</td>
+<td>{first_name}, you've been doing brilliantly. Would you mind leaving {owner_first_name} a quick Google review? It really helps: {review_link}</td>
+</tr>
+<tr>
+<td>M26</td>
+<td>SMS/WhatsApp</td>
+<td>Thanks again, {first_name}! If you know anyone who'd like the same help, feel free to pass on {owner_first_name}'s link: {booking_link}</td>
+</tr>
+<tr>
+<td>M27</td>
+<td>SMS/WhatsApp</td>
+<td>Hi {first_name}, haven't seen you for a bit. All OK? Here's the link if you'd like to get back in: {session_booking_link}</td>
+</tr>
+<tr>
+<td>M28</td>
+<td>SMS/WhatsApp</td>
+<td>{first_name}, {owner_first_name} here. It'd be great to get you back. Want a {session_name} this week? {session_booking_link}</td>
+</tr>
+<tr>
+<td>M29</td>
+<td>SMS</td>
+<td>Hi {first_name}, is there anything that would make it easier to restart? Reply here and I'll sort it. Reply STOP to opt out</td>
+</tr>
+<tr>
+<td>M30</td>
+<td>SMS</td>
+<td>Last check-in, {first_name}. The door's always open: {session_booking_link}. Reply STOP to opt out</td>
+</tr>
+<tr>
+<td>M31</td>
+<td>SMS</td>
+<td>Hi {first_name}, a quick reminder about your invoice from {business_name}: {invoice_link}</td>
+</tr>
+<tr>
+<td>M32</td>
+<td>SMS</td>
+<td>{first_name}, your invoice from {business_name} is still open. You can pay here: {invoice_link}</td>
+</tr>
+<tr>
+<td>M33</td>
+<td>Email to owner</td>
+<td>Subject: Your Monday numbers. Body: the numbers in spec section 11, last week vs the week before, and the 3 things to do this week (renewals due, clients gone quiet, unpaid invoices).</td>
+</tr>
+<tr>
+<td>M34</td>
+<td>SMS to owner</td>
+<td>Monday numbers: {enquiries} enquiries, {chats} chats booked, {won} new clients, £{taken} taken. {renewals} renewals due. Full report in your email.</td>
+</tr>
+<tr>
+<td>M35</td>
+<td>SMS</td>
+<td>Hi {first_name}, it's {owner_first_name} from {business_name}. You asked about training a while back. Still something you'd like to do? {booking_link}. Reply STOP to opt out</td>
+</tr>
+</tbody>
+</table>
+<h4>WhatsApp templates (submit to Meta)</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Category</th>
+<th>Text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>quiz_results</td>
+<td>Marketing</td>
+<td>Hi {{1}}, it's {{2}} from {{3}}. Thanks for doing the quiz! Your score was {{4}}. Would you like me to talk you through your results?</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>chat_confirmed</td>
+<td>Utility</td>
+<td>Hi {{1}}, you're booked in for a free chat with {{2}} on {{3}}. Reply here if you need to change it.</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>session_reminder</td>
+<td>Utility</td>
+<td>Hi {{1}}, a reminder that your session with {{2}} is on {{3}}.</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>book_next</td>
+<td>Marketing</td>
+<td>Great work today, {{1}}! Would you like to book your next session?</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>renewal</td>
+<td>Marketing</td>
+<td>Hi {{1}}, you have {{2}} sessions left. Would you like to book your next block so there's no gap?</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>winback</td>
+<td>Marketing</td>
+<td>Hi {{1}}, it's {{2}}. It's been a while! Would you like to book a session?</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>old_enquiry</td>
+<td>Marketing</td>
+<td>Hi {{1}}, it's {{2}} from {{3}}. You asked about training a while back. Is it still something you'd like to do?</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>missed_you</td>
+<td>Utility</td>
+<td>Hi {{1}}, sorry we missed each other. Would you like to pick a new time?</td>
+</tr>
+</tbody>
+</table>
+<p>Sample values for Meta: {{1}} Sam, {{2}} Kay, {{3}} Yoga by Kay / Tuesday 3 December at 9am, {{4}} 62%.</p>
+<hr />
+<h3>7. Quiz (customer's own client quiz)</h3>
+<p>Each PT gets a scored client quiz on the same engine as ours (<code>site/</code>), with their name, discipline and booking link. Starter set: the Men's Fitness MOT (<code>/mot/</code>) adapted per PT. Results go to their sub-account's W2 webhook.</p>
+<hr />
+<h3>8. Ads, sales page, timings</h3>
+<ul>
+<li>Our recruitment ads: <code>ads/launch-ads.md</code>.</li>
+<li>Our sales page and demo: <code>sales/sales-page.md</code>.</li>
+<li>Seasonal deadline: 12 December (ready for the January rush).</li>
+</ul><p class="top"><a href="#toc">Back to contents</a></p></section><section id="onboard"><h2>Part 5: Onboarding each new PT</h2><p class="lead">From payment to live in 3 working days.</p><p>Target: live within 3 working days of payment, with no time from Neil or Kay beyond checking.</p>
+<h3>1. Onboarding form (GoHighLevel form in the Sales account, sent by S4)</h3>
+<p>Their answers fill the customer custom values in their new sub-account.</p>
+<ol>
+<li>Business name</li>
+<li>Your first name (as clients know you)</li>
+<li>Town or area</li>
+<li>Where you train people (gym name, studio, online, outdoors)</li>
+<li>Your main package, in your own words</li>
+<li>How you answer "how much is it?"</li>
+<li>Block sizes and prices (for example 10 sessions £350)</li>
+<li>Session length</li>
+<li>Working hours (when the AI should offer times)</li>
+<li>Instagram handle</li>
+<li>Google review link (with a short how-to video)</li>
+<li>Three client results (what they achieved, in a sentence each)</li>
+<li>Paste 5 messages you've sent to enquiries or clients (so the AI learns how you write)</li>
+<li>Anything the AI must never say or promise</li>
+<li>WhatsApp: move your business number to us, or use a new number we give you</li>
+<li>Do you want a deposit when clients book? How much?</li>
+<li>Upload: logo or photo of you (real photos only)</li>
+</ol>
+<h3>2. What happens automatically after the form</h3>
+<ul>
+<li>Custom values filled from the answers.</li>
+<li>AI setter tone written from their 5 messages (Claude writes the <code>tone</code> line; Neil can check the first few).</li>
+<li>Their products created (single session, blocks, deposit).</li>
+<li>Their WhatsApp templates submitted (from the snapshot); status checked.</li>
+<li>Welcome message with the set-up checklist link.</li>
+</ul>
+<h3>2b. Claude bonus</h3>
+<p>The same form answers are turned into their Claude "Business Brain" (the 7 knowledge files from the PT Claude Setup Playbook in the project: business, offer and prices, ideal client, voice, results, FAQs, rules). Sent with the welcome pack, with a short video on creating a Claude Project and pasting them in. They join the weekly "Claude for your business" session (recorded; topics rotate: posts in your voice, client programmes and check-ins, emails, planning your week, your numbers).</p>
+<h3>3. Their self-serve set-up checklist (each step has a short video)</h3>
+<ol>
+<li><strong>Connect Stripe</strong> so client payments go to you. (3 min)</li>
+<li><strong>Connect Facebook and Instagram</strong> so comments and DMs reach your assistant. (3 min)</li>
+<li><strong>Connect your Google Calendar</strong> so bookings don't clash. (2 min)</li>
+<li><strong>WhatsApp:</strong> follow the steps for moving your number, or save your new number. (5 min)</li>
+<li><strong>Test it:</strong> text your number, DM your Instagram, take your quiz. (5 min)</li>
+<li><strong>Optional, website add-on:</strong> connect your own domain using the guide, or keep the free address. (10 min)</li>
+</ol>
+<p>Help: the members' WhatsApp group and the 3 live help sessions a week. No one-to-one set-up calls.</p>
+<h3>4. Welcome messages</h3>
+<ul>
+<li><strong>Straight after payment (email + WhatsApp/SMS):</strong> "Welcome to the Client Engine, {first_name}! Your account is being built now. Fill in this 10-minute form so we can set it up in your voice: {form_link}."</li>
+<li><strong>Form not done after 24h:</strong> reminder.</li>
+<li><strong>Account ready:</strong> "You're nearly live, {first_name}. Do these 5 quick steps (about 20 minutes, with videos): {checklist_link}."</li>
+<li><strong>Live:</strong> "You're live! Every enquiry now gets an answer in seconds. Your first Monday numbers arrive next Monday."</li>
+<li><strong>Day 7:</strong> check-in and invite to a live help session.</li>
+</ul>
+<h3>5. Videos to record (each under 5 minutes)</h3>
+<p>Connect Stripe; connect Facebook and Instagram; connect Google Calendar; move or set up WhatsApp; how your assistant replies and how to take over a chat; reading your Monday numbers; (website add-on) connecting your domain.</p>
+<h3>2c Bonus: the Engagement Playbook (members only, unlocked after payment)</h3>
+<ul>
+<li>Weekly ready-made story polls for their niche, plus the 2-minute "saw you voted yes" DM to send voters.</li>
+<li>A keyword story ("Reply STONE") and a comment trigger ("Comment PLAN") posted next to each poll, so replies reach the AI setter automatically.</li>
+<li>Covered in the weekly live session; poll ideas come with the content add-on if they have it.</li>
+</ul><p class="top"><a href="#toc">Back to contents</a></p></section><section id="stripe"><h2>Part 6: Stripe and creating each new account</h2><p class="lead">Payment links and how a payment turns into a new sub-account. Neil does anything that costs money.</p><p>This is <strong>our</strong> Stripe account (Black Dragon AI Consulting Ltd), for PTs paying us. Each PT's own client payments go through <strong>their</strong> Stripe, connected inside their GoHighLevel account.</p>
+<p>Ask Neil before creating or changing any live price.</p>
+<h3>1. Products</h3>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Billing</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client Engine – Founding (monthly)</td>
+<td>£199</td>
+<td>Monthly</td>
+<td>Available until 12 December 2026; price locked for life</td>
+</tr>
+<tr>
+<td>Client Engine – Founding 3 months</td>
+<td>£497</td>
+<td>One-off, then £199/month from month 4</td>
+<td>Covers December–February</td>
+</tr>
+<tr>
+<td>Client Engine – Founding 6 months</td>
+<td>£897</td>
+<td>One-off, then £199/month from month 7</td>
+<td>Includes content engine for the 6 months</td>
+</tr>
+<tr>
+<td>Client Engine – Core (standard)</td>
+<td>£299</td>
+<td>Monthly</td>
+<td>From 13 December</td>
+</tr>
+<tr>
+<td>Add-on: Content engine</td>
+<td>£99</td>
+<td>Monthly</td>
+<td></td>
+</tr>
+<tr>
+<td>Add-on: Ads for your own clients</td>
+<td>£79</td>
+<td>Monthly</td>
+<td>Their ad spend is paid to Meta by them</td>
+</tr>
+<tr>
+<td>Add-on: Website</td>
+<td>£49</td>
+<td>Monthly</td>
+<td>Self-serve</td>
+</tr>
+<tr>
+<td>Add-on: Replace your social media person</td>
+<td>£299–£399</td>
+<td>Monthly</td>
+<td>Price to test; create when decided</td>
+</tr>
+<tr>
+<td>Local clients – pay per client</td>
+<td>£149 + £15–£30 per signed client</td>
+<td>Monthly + one-off charges</td>
+<td>Only once their town opens</td>
+</tr>
+<tr>
+<td>Local clients – unlimited</td>
+<td>£499</td>
+<td>Monthly</td>
+<td>6 places per town</td>
+</tr>
+</tbody>
+</table>
+<p>For "3 months then monthly": a subscription with a one-off first payment (Stripe: subscription with a 3-month free trial plus a one-off £497 charge at checkout), or a £497 one-off now and the £199 subscription scheduled to start on 1 March. Claude Code can set either up; ask Neil which he prefers.</p>
+<h3>2. Payment links</h3>
+<p>Create a Stripe Payment Link for each founding option. Collect: name, email, phone, business name (custom field). Put the three links on the sales page and in the S3 "after the call" message.</p>
+<p>Test with a £1 product and refund it.</p>
+<h3>3. After payment: create their account</h3>
+<p>Goal: payment → new GoHighLevel sub-account from "Client Engine – PT v1" → onboarding form sent → tagged in our Sales account.</p>
+<p>Check which route Neil's plan allows, in this order:</p>
+<ol>
+<li><strong>GoHighLevel SaaS mode</strong> (agency setting; plan-dependent). Stripe products are linked to a snapshot, and paying creates the sub-account automatically.</li>
+<li><strong>Agency API.</strong> A small serverless function (Vercel) receives Stripe's <code>checkout.session.completed</code> webhook, then calls GoHighLevel's agency API to create a location with the "PT v1" snapshot and posts to the Sales account's S4 webhook. Needs an agency-level API key, stored as a Vercel environment variable, never in the repo.</li>
+<li><strong>By hand</strong> (fallback): Stripe emails Neil; he creates the sub-account from the snapshot (2 minutes) and triggers onboarding.</li>
+</ol>
+<p>In every case: the Sales account's S4 workflow sends the welcome and the onboarding form.</p>
+<h3>4. Refunds and the guarantee</h3>
+<p>Guarantee: if more of their enquiries don't turn into booked consultations within 60 days, money back. Track each customer's "enquiries" and "chats booked" from the Monday numbers from day one so the guarantee can be checked fairly.</p><p class="top"><a href="#toc">Back to contents</a></p></section><section id="order"><h2>Part 7: Full build order and checks</h2><p class="lead">The whole job in phases, with how to check each one works.</p><p>Work top to bottom. Each phase lists who does it (Claude Code, Claude in Chrome, or Neil) and when it's done.</p>
+<p>Deadline: the PT founding offer closes <strong>12 December 2026</strong>. Phases 1–6 need to be done in the first week so the ads can run.</p>
+<hr />
+<h3>Phase 1: Quiz live with answers saved (Day 1)</h3>
+<p><strong>Claude Code + Claude in Chrome</strong></p>
+<ol>
+<li>Supabase (Chrome, with Neil logged in): create a project if there isn't one, open SQL Editor and run <code>supabase/schema.sql</code>.</li>
+<li>Copy the Project URL and the anon public key (Project Settings, API) into <code>site/pt/config.js</code> (<code>saveTo.supabaseUrl</code>, <code>saveTo.supabaseKey</code>).</li>
+<li>Upload <code>site/engine/quiz.js</code>, <code>site/engine/quiz.css</code>, <code>site/pt/index.html</code> and <code>site/pt/config.js</code> to the GitHub repo <code>NeilTheAussie/yoga-scorecard</code>, keeping the same folder structure (<code>engine/</code> and <code>pt/</code> at the repo root). With Claude in Chrome: github.com/NeilTheAussie/yoga-scorecard/upload/main/engine and /upload/main/pt. With Claude Code: clone, copy, commit, push.</li>
+<li>Wait 1–2 minutes for GitHub Pages, then open https://neiltheaussie.github.io/yoga-scorecard/pt/ on a phone.</li>
+</ol>
+<p><strong>Done when:</strong> a test run on a phone reaches the results, shows no prices, and a new row appears in the Supabase table <code>quiz_leads</code> with <code>niche = pt</code>.</p>
+<hr />
+<h3>Phase 2: GoHighLevel master account, basics (Days 1–2)</h3>
+<p><strong>Claude in Chrome</strong>, following <code>ghl/02-chrome-build-steps.md</code> steps 1–8, using <code>ghl/01-engine-spec.md</code> and <code>niches/pt/pack.md</code>.</p>
+<ul>
+<li>Create the master sub-account (Kay's).</li>
+<li>Custom values, custom fields, tags, pipeline.</li>
+<li>Calendars (free chat and sessions).</li>
+<li>Phone number (UK numbers need an address check, so start it first).</li>
+<li>Stripe connected in Payments; products created (see <code>stripe/products.md</code>).</li>
+</ul>
+<p><strong>Done when:</strong> every custom value in the spec exists with Kay's values, the pipeline has its stages, both calendars have a working booking link, and the phone number is issued or pending.</p>
+<hr />
+<h3>Phase 3: WhatsApp and templates (Days 1–3, waiting time)</h3>
+<p><strong>Claude in Chrome + Neil</strong></p>
+<ul>
+<li>Connect WhatsApp to the master account (Neil or Kay decides: move Kay's business number, or a new number).</li>
+<li>Create the 8 starter templates from <code>niches/pt/pack.md</code> section 6 and submit them to Meta.</li>
+</ul>
+<p><strong>Done when:</strong> all 8 templates show "Approved".</p>
+<hr />
+<h3>Phase 4: AI setter and workflows (Days 2–4)</h3>
+<p><strong>Claude in Chrome</strong>, steps 9–12.</p>
+<ul>
+<li>Conversation AI bot with the instructions and FAQs from the pack (pay-per-use).</li>
+<li>Workflows W1–W12 from <code>ghl/01-engine-spec.md</code>.</li>
+<li>Our own sales sub-account "Client Engine – Sales" (spec section 13), with the S1 inbound webhook. Copy the webhook URL into <code>site/pt/config.js</code> (<code>saveTo.webhookUrl</code>) and re-upload <code>config.js</code>, so every PT who finishes the quiz gets the WhatsApp or text follow-up from us.</li>
+</ul>
+<p><strong>Done when:</strong> the full test in Phase 5 passes.</p>
+<hr />
+<h3>Phase 5: End-to-end test on Kay's account (Day 4)</h3>
+<p><strong>Neil + Claude in Chrome</strong></p>
+<p>From a phone that isn't Kay's:
+1. Take the quiz with WhatsApp ticked. Expect a WhatsApp template within a minute, and the contact in the pipeline at "New enquiry".
+2. Reply to the WhatsApp. Expect the AI setter to answer and offer the booking link.
+3. Book the free chat. Expect a confirmation and reminders.
+4. Comment on one of Kay's Instagram posts and send a DM. Expect replies.
+5. Call the number and hang up. Expect a missed-call text.
+6. Mark the test contact "Client won", book a session with payment, then mark it attended. Expect the welcome, receipt and "book your next session" messages.</p>
+<p><strong>Done when:</strong> all six behave as described. Fix anything that didn't, then save the snapshots.</p>
+<hr />
+<h3>Phase 6: Snapshots (Day 4)</h3>
+<p><strong>Claude in Chrome</strong></p>
+<ul>
+<li>"Client Engine – Engine v1": the master with niche words cleared from custom values (placeholders only).</li>
+<li>"Client Engine – PT v1": the master with PT defaults.</li>
+</ul>
+<p><strong>Done when:</strong> both snapshots exist and include workflows, calendars, pipelines, custom values, custom fields, forms, Conversation AI and WhatsApp templates.</p>
+<hr />
+<h3>Phase 7: Payment to account, automatically (Days 3–5)</h3>
+<p><strong>Claude Code + Claude in Chrome.</strong> See <code>stripe/products.md</code>.</p>
+<ul>
+<li>Stripe payment links for the founding options.</li>
+<li>After payment, a new sub-account is created from "PT v1", the onboarding form is sent and the customer is tagged.</li>
+<li>First check which route Neil's plan allows: GoHighLevel SaaS mode (plan-dependent), or the agency API (Create Location with a snapshot). If neither is available, Neil creates the sub-account by hand (2 minutes) until it is.</li>
+</ul>
+<p><strong>Done when:</strong> a £1 test product, paid with a real card and refunded, creates a sub-account and sends the onboarding form.</p>
+<hr />
+<h3>Phase 8: Sales page and demo (Days 3–6)</h3>
+<ul>
+<li>Build the sales page from <code>sales/sales-page.md</code> as a GoHighLevel funnel page or in <code>site/pt/offer/</code>.</li>
+<li>Neil or Kay records the 10-minute demo from the script.</li>
+<li>Put the sales page link into <code>site/pt/config.js</code> (<code>next.url</code>) and re-upload.</li>
+</ul>
+<p><strong>Done when:</strong> finishing the quiz shows a "Watch the 10-minute demo" button that opens the sales page.</p>
+<hr />
+<h3>Phase 9: Launch ads (Day 7 onwards)</h3>
+<ul>
+<li>Build ads 1, 2 and 5 from <code>ads/launch-ads.md</code> in Meta Ads Manager, sending people to the quiz.</li>
+<li>Kay takes the sales calls.</li>
+</ul>
+<p><strong>Done when:</strong> ads are approved and live, and the first quiz-takers appear in Supabase and in the pipeline.</p>
+<hr />
+<h3>Phase 10: Onboard pilot PTs (Days 10–20)</h3>
+<ul>
+<li>5 pilot PTs through <code>onboarding/onboarding.md</code>.</li>
+<li>Record what had to be fixed by hand; fold each fix back into the master and refresh the snapshots.</li>
+<li>Measure the real delivery cost per PT (WhatsApp, texts, number, Conversation AI) for the investor page.</li>
+</ul>
+<p><strong>Done when:</strong> 5 PTs live, with nothing done by hand that isn't written down.</p>
+<hr />
+<h3>Later: adding the second niche (aesthetics clinics)</h3>
+<ol>
+<li>Copy <code>niches/_template/pack-template.md</code> to <code>niches/aesthetics/pack.md</code> and fill it in.</li>
+<li>Load the "Engine v1" snapshot into a new master, fill in the aesthetics custom values and messages, add the consent and medical forms, test, save "Aesthetics v1".</li>
+<li>Copy <code>site/pt/</code> to <code>site/aesthetics/</code> and rewrite <code>config.js</code> (questions, business types, results text). The engine files don't change.</li>
+<li>New ads and sales page.</li>
+</ol><p class="top"><a href="#toc">Back to contents</a></p></section>
+<section id="db"><h2>Part 8: Saving quiz answers (Supabase)</h2><p class="lead">Neil runs this once in Supabase (SQL Editor → New query → paste → Run). He then puts the project URL and the public "anon" key into the quiz settings file, <code>site/pt/config.js</code>. Never use the secret "service role" key there.</p><pre><code>-- Quiz answers for every niche. Run once in Supabase: SQL Editor &gt; New query &gt; paste &gt; Run.
+create table if not exists public.quiz_leads (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  niche text not null,                 -- &#x27;pt&#x27;, &#x27;aesthetics&#x27;, ...
+  name text, email text, phone text, business text, instagram text,
+  contact_consent boolean, whatsapp_consent boolean,
+  segment text, focus text, place text,
+  score int, areas jsonb, answers jsonb, about jsonb, local jsonb, notes text,
+  top_priorities jsonb, addons_recommended jsonb, low_enquiries boolean, source text
+);
+
+create index if not exists quiz_leads_niche_created on public.quiz_leads (niche, created_at desc);
+
+-- The public quiz can add rows but nobody can read them with the public (anon) key.
+alter table public.quiz_leads enable row level security;
+drop policy if exists &quot;quiz can insert&quot; on public.quiz_leads;
+create policy &quot;quiz can insert&quot; on public.quiz_leads
+  for insert to anon with check (true);
+
+-- To read the answers: Supabase dashboard &gt; Table Editor &gt; quiz_leads (you&#x27;re logged in as the owner).
+</code></pre><p class="top"><a href="#toc">Back to contents</a></p></section>
+<p style="font-size:13px;color:var(--dim);margin-top:30px">PT Client Engine · Black Dragon AI Consulting Ltd, Norwich. This page isn't listed on Google, but anyone with the link can read it.</p>
+</div></main></body></html>
