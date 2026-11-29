@@ -10,7 +10,7 @@ const AREAS=C.areas||[
  {k:"control",label:"Control",d:"Systems, AI and knowing your numbers"}
 ];
 const ANS=[{l:"Yes",v:2},{l:"Sometimes",v:1},{l:"No",v:0}];
-const BG=C.about,LQ=C.local?C.local.questions:[],NO_LEADS=C.local?C.local.noLabel:null;
+const BG=C.about,BGV=()=>BG.filter(B=>!B.showIf||S.bg[B.showIf.k]===B.showIf.v),LQ=C.local?C.local.questions:[],NO_LEADS=C.local?C.local.noLabel:null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const fill=t=>String(t).replace(/\{deadline\}/g,C.deadline||"");
 
@@ -25,7 +25,7 @@ function build(){
  let c5=0,c8=0;
  QUESTIONS=C.questions.map(x=>{const q=x.o===5&&sg.o5&&!x.q?sg.o5.q[c5++]:x.o===8&&sg.o8&&!x.q?sg.o8.q[c8++]:f(x.q);return{o:x.o,q,a:OPTIONS.find(o=>o.n===x.o).area}});
 }
-const ST=()=>["intro","seg",...(C.focusQuestion?["focus"]:[]),...(C.placeQuestion?["place"]:[]),...C.questions.map((_,i)=>"q"+i),...BG.map((_,i)=>"b"+i),...(LQ.length?["l0",...(S.ld.want===NO_LEADS?[]:LQ.slice(1).map((_,i)=>"l"+(i+1)))]:[]),"notes","contact","results"];
+const ST=()=>["intro","seg",...(C.focusQuestion?["focus"]:[]),...(C.placeQuestion?["place"]:[]),...C.questions.map((_,i)=>"q"+i),...BG.map((B,i)=>[B,i]).filter(([B])=>!B.showIf||S.bg[B.showIf.k]===B.showIf.v).map(([,i])=>"b"+i),...(LQ.length?["l0",...(S.ld.want===NO_LEADS?[]:LQ.slice(1).map((_,i)=>"l"+(i+1)))]:[]),"notes","contact","results"];
 const app=document.getElementById("app"),pg=document.getElementById("pg");
 const go=d=>{S.step=Math.max(0,Math.min(ST().length-1,S.step+d));render();window.scrollTo({top:0})};
 const nav=(ok,label="Next")=>`<div class="nav"><button class="btn ghost" id="bk" type="button">Back</button><button class="btn" id="nx" type="button" ${ok?"":"disabled"}>${label}</button></div>`;
@@ -82,12 +82,12 @@ function question(i){
 }
 function bg(i){
  const B=BG[i],cur=S.bg[B.k];
- app.innerHTML=`<div class="card"><span class="area-tag">About you · ${i+1} of ${BG.length}</span><p class="q">${esc(B.q)}</p>${B.hint?`<p class="mute small">${esc(B.hint)}</p>`:""}${B.multi?`<p class="mute small">Pick all that apply.</p>`:""}${optBtns(B.opts,cur,B.multi)}${nav(B.multi?(cur||[]).length>0:cur!==undefined)}</div>`;
+ app.innerHTML=`<div class="card"><span class="area-tag">About you · ${BGV().indexOf(B)+1} of ${BGV().length}</span><p class="q">${esc(B.q)}</p>${B.hint?`<p class="mute small">${esc(B.hint)}</p>`:""}${B.multi?`<p class="mute small">Pick all that apply.</p>`:""}${optBtns(B.opts,cur,B.multi)}${nav(B.multi?(cur||[]).length>0:cur!==undefined)}</div>`;
  wire();
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
   const v=b.dataset.v;
   if(B.multi){const a=S.bg[B.k]||[];S.bg[B.k]=a.includes(v)?a.filter(x=>x!==v):[...a,v];render()}
-  else{S.bg[B.k]=v;render();setTimeout(()=>go(1),180)}
+  else{S.bg[B.k]=v;BG.forEach(D=>{if(D.showIf&&D.showIf.k===B.k&&D.showIf.v!==v)delete S.bg[D.k]});render();setTimeout(()=>go(1),180)}
  });
 }
 function leadQ(i){
