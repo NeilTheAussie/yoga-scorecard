@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT Client Engine – Handoff for Kay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Neil briefing his business partner: plain, warm, practical
+   IDEA: a handover binder: links first, then the offer, then jobs
+   PICTURE: the "Your links" card grid at the top
+   COLOUR and TYPE: navy #0f1d2b and lime #8bc34a to match the sales page; Red Hat Display + Text
+   LAYOUT: one 860px column, link cards, tables that stack on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0d151d);--card:light-dark(#fff,#15212c);--ink:light-dark(#0f1d2b,#eef2ee);--dim:light-dark(#5a6670,#a6b2bb);--line:light-dark(#dfe5dd,#26333f);--navy:#0f1d2b;--lime:#8bc34a;--limeink:#13210a;--soft:light-dark(#eef4e8,#1a2a1c);--warn:light-dark(#fff4e0,#2b2214);--warnline:light-dark(#e0a33a,#a87a2a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--navy);color:#fff;padding:clamp(24px,5vw,48px) max(5vw,16px)}
+.in{max-width:860px;margin:0 auto}
+h1,h2,h3{font-family:"Red Hat Display",sans-serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,42px);margin:0 0 10px}
+.top p{color:#d7e2d9;margin:0;max-width:62ch}
+.top .meta{font-size:14px;color:var(--lime);font-weight:700;margin-top:12px}
+main{padding:8px max(5vw,16px) 60px}
+h2{font-size:clamp(22px,3.4vw,28px);margin:40px 0 10px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:18px;margin:20px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+ul,ol{margin:0 0 12px 20px;padding:0}li{margin-bottom:6px}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.lk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.lk b{font-size:17px}
+.lk span{font-size:15px;color:var(--dim)}
+.lk a{color:inherit;font-weight:700;word-break:break-all;font-size:14px;text-decoration-color:var(--lime);text-decoration-thickness:2px}
+.lk.main{border:3px solid var(--lime)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0 14px;background:var(--card);border-radius:12px;overflow:hidden}
+th{text-align:left;padding:10px 12px;background:var(--navy);color:#fff;font-weight:700}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td.n{white-space:nowrap;font-weight:700}
+.warn{background:var(--warn);border-left:5px solid var(--warnline);border-radius:0 12px 12px 0;padding:14px 16px;margin:12px 0}
+.ok{background:var(--soft);border-left:5px solid var(--lime);border-radius:0 12px 12px 0;padding:14px 16px;margin:12px 0}
+.check li{list-style:none;position:relative;padding-left:28px;margin-left:-20px}
+.check li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border:2px solid var(--ink);border-radius:4px}
+footer{font-size:13px;color:var(--dim);margin-top:40px;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:640px){.links{grid-template-columns:1fr}
+ table.stack thead{display:none}table.stack tr{display:block;border-top:1px solid var(--line);padding:8px 0}table.stack td{display:block;border:0;padding:2px 12px}table.stack td.n{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+ <h1>PT Client Engine: everything you need, Kay</h1>
+ <p>Where everything is, what we're selling, what's live, what isn't yet, and what we need from you. Every link here opens for anyone, no login needed.</p>
+ <div class="meta">Updated 29 November 2026 · Founding offer closes 12 December</div>
+</div></div>
+
+<main><div class="in">
+
+<h2>1. What we're doing, in one paragraph</h2>
+<p>We sell UK personal trainers a done-for-you system that answers every enquiry in seconds, books and takes payment, follows people up, and brings clients back to rebook. We build it and run it for them on our GoHighLevel account. PTs find us through Facebook ads and a scored quiz, land on our sales page, and book a 20-minute call with you. You close on the call. Founding places close on 12 December so everyone is live before the January rush.</p>
+
+<h2>2. Your links</h2>
+<div class="links">
+ <div class="lk main"><b>Sales page (what PTs see)</b><span>Your story is near the top. No prices on it: every button says "Book your call with Kay".</span><a href="https://neiltheaussie.github.io/yoga-scorecard/pt/offer/">neiltheaussie.github.io/yoga-scorecard/pt/offer/</a></div>
+ <div class="lk main"><b>Your sales call script</b><span>The 20-minute call, step by step, with what to say, prices and how to handle concerns.</span><a href="https://neiltheaussie.github.io/yoga-scorecard/kay-call/">neiltheaussie.github.io/yoga-scorecard/kay-call/</a></div>
+ <div class="lk"><b>PT quiz (scorecard)</b><span>What PTs fill in first. Gives them a score and sends them to the sales page.</span><a href="https://neiltheaussie.github.io/yoga-scorecard/pt/">neiltheaussie.github.io/yoga-scorecard/pt/</a></div>
+ <div class="lk"><b>Investor summary</b><span>The whole business on one page: the offer, the costs and the growth plan.</span><a href="https://claude.ai/artifact/YSrWPZ8ycWPz419m6v3YZE">claude.ai/artifact/YSrWPZ8ycWPz419m6v3YZE</a></div>
+ <div class="lk"><b>Men's Fitness MOT</b><span>The quiz for men aged 35–60 that will feed local clients to PTs later. Not switched on yet.</span><a href="https://neiltheaussie.github.io/yoga-scorecard/mot/">neiltheaussie.github.io/yoga-scorecard/mot/</a></div>
+ <div class="lk"><b>GoHighLevel (where leads land)</b><span>Sub-account "Personal Trainers". Neil will add you as a user so you get your own login.</span><a href="https://app.maximiseyourleads.com">app.maximiseyourleads.com</a></div>
+</div>
+
+<h2>3. Where things stand tonight</h2>
+<div class="ok"><b>Working:</b> both PT ads are live and the Facebook connection is sending leads into GoHighLevel. Three PT leads came in this evening, each with a phone number and email.</div>
+<div class="warn"><b>Not working yet. Please don't send PTs anywhere expecting these:</b>
+<ul>
+ <li>The "Book your call with Kay" buttons don't open a booking yet. They need your booking link or WhatsApp number.</li>
+ <li>Nobody gets an automatic follow-up message yet. New leads need a personal call or text from you for now.</li>
+ <li>The quiz shows people their score, but their answers aren't saved yet.</li>
+ <li>There are no payment links yet. Neil is setting them up in Stripe.</li>
+ <li>The 10-minute demo video hasn't been recorded.</li>
+</ul></div>
+<p><b>The ads:</b> two campaigns ("AI for personal Trainers AD-1" and "AD-2"), each set to £50 a day, shown to people in England aged 20–45 with no interest targeting. Neil is reviewing the budget and targeting.</p>
+
+<h2>4. What we sell: for your calls only</h2>
+<p>Prices are deliberately not on the sales page, so the call is where PTs hear them. Everything below is also in your call script.</p>
+<h3>Core package: we set it up and run it</h3>
+<ul>
+ <li>AI that answers every enquiry in seconds on WhatsApp, text, Instagram and Facebook, in the PT's voice, and books the free consultation</li>
+ <li>Follow-ups and reminders by text, WhatsApp and email, and no-shows rebooked</li>
+ <li>Bookings and payments: their own booking link, payment when they book, automatic invoices, next session booked after every session</li>
+ <li>Keeping clients: progress check-ins, renewal offers, review and referral requests, win-back</li>
+ <li>Monday numbers email, sales training, and their own scored quiz for clients</li>
+ <li>3 live help sessions a week and the members' WhatsApp group</li>
+ <li><b>Bonus:</b> weekly calls with you and Neil about AI in business and their sales questions, plus our Claude playbook and templates</li>
+ <li><b>Bonus:</b> the Engagement Playbook: polls, keyword stories and comment triggers that turn followers into consultations</li>
+</ul>
+<table class="stack">
+ <thead><tr><th>Option</th><th>What it covers</th><th>Price</th></tr></thead>
+ <tbody>
+  <tr><td>Monthly</td><td>Core package, founding price locked for life, cancel any time</td><td class="n">£199 a month (normally £299)</td></tr>
+  <tr><td>3 months upfront</td><td>Core package, December to February</td><td class="n">£497</td></tr>
+  <tr><td>6 months upfront</td><td>Core package plus content free for 6 months</td><td class="n">£897</td></tr>
+  <tr><td>7-day free trial</td><td>For "I've no money right now" or "not sure". Card taken, then £199 a month unless they cancel</td><td class="n">Free for 7 days</td></tr>
+ </tbody>
+</table>
+<h3>Extras</h3>
+<table class="stack">
+ <thead><tr><th>Extra</th><th>What it is</th><th>Price</th></tr></thead>
+ <tbody>
+  <tr><td>Content</td><td>Video scripts written for them and their own clips edited into reels</td><td class="n">£99 a month</td></tr>
+  <tr><td>Ads for their own clients</td><td>Lead ads to their quiz, with a weekly report. Their ad spend is extra</td><td class="n">£79 a month</td></tr>
+  <tr><td>Website</td><td>A simple site with booking and their quiz. They set it up themselves</td><td class="n">£49 a month</td></tr>
+  <tr><td>Local clients</td><td>Men aged 35–60 from the MOT quiz. Only once a town has 6 PTs; Norwich first</td><td class="n">£149 a month + £15–30 per client signed, or £499 a month</td></tr>
+ </tbody>
+</table>
+<p><b>Guarantee:</b> if more of their enquiries aren't turning into booked consultations within 60 days, they get their money back.<br><b>What we don't do:</b> their training programmes and coaching. Those stay with them.</p>
+
+<h2>5. Your part</h2>
+<ul>
+ <li><b>Sales calls:</b> use the script. Aim for 10 calls in the next two weeks. Everyone leaves signed up to something, even if it's only the free trial.</li>
+ <li><b>Follow-ups:</b> anyone who doesn't buy gets 5 touches, finishing on 11 December.</li>
+ <li><b>Onboarding calls</b> with new PTs.</li>
+ <li><b>The weekly calls</b> with Neil, plus the live help sessions and the members' WhatsApp group.</li>
+ <li><b>Results:</b> collect real numbers, reviews and testimonials from PTs.</li>
+ <li><b>On camera:</b> your story as a short video, and the 10-minute demo with Neil.</li>
+</ul>
+<p>Neil's part is building and running the system, the ads, Stripe, and setting up each new PT's account.</p>
+
+<h2>6. What we need from you this week</h2>
+<ul class="check">
+ <li>Call or text tonight's three PT leads. Their details are in GoHighLevel under Contacts.</li>
+ <li>Send Neil your booking link (Calendly is fine for now) or the WhatsApp number PTs should message, so the sales page buttons work.</li>
+ <li>Your real before-and-after numbers: admin hours a week before and now, enquiries missed before and now, and cost per client from ads before and after. They go on the sales page in place of the "numbers coming" note.</li>
+ <li>Read the call script once and tell Neil anything that doesn't sound like you.</li>
+ <li>Record your story video (60–90 seconds, filmed on your phone is fine).</li>
+</ul>
+
+<h2>7. Still to decide together</h2>
+<ul>
+ <li>Whether the guarantee stays as it is or gets stronger</li>
+ <li>The trial rules: card upfront, and whether they keep the founding price if they started before 12 December</li>
+ <li>The price for the "replace your social media person" option</li>
+ <li>Whether £299 stays as the normal price after 12 December</li>
+</ul>
+
+<h2>8. Ground rules</h2>
+<ul>
+ <li>No prices in the ads or the quiz. Prices come up on your call.</li>
+ <li>Never use made-up testimonials or results. Only real ones, with permission.</li>
+ <li>Never use AI-generated people exercising. Real footage only.</li>
+ <li>Only message someone on WhatsApp first if they've agreed to it, using an approved message template.</li>
+ <li>When we share something, check the link opens for the other person before sending it.</li>
+</ul>
+
+<footer>PT Client Engine · Black Dragon AI Consulting Ltd, Norwich · Prepared by Neil for Kay, 29 November 2026. This page isn't listed on Google, but anyone with the link can read it.</footer>
+</div></main>
+</body>
+</html>
