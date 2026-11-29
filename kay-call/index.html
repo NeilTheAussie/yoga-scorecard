@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Call Script</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a crib sheet Kay keeps open on a video call: say this, ask this, then this
+   IDEA: a call sheet with timed stages, the lines to say in quote blocks
+   PICTURE: the 20-minute timeline strip at the top
+   COLOUR and TYPE: white, ink #101418, yellow #ffd84a only on the offer box, slate; Manrope
+   LAYOUT: one 860px column, sticky section links, big readable "say" lines */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--dim:light-dark(#56606b,#a3adb8);--line:light-dark(#e2e6ea,#2a3138);--soft:light-dark(#f5f7f9,#171d23);--slate:light-dark(#3b4a5a,#9fb3c8);--y:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(22px,4vw,44px) max(5vw,16px) 56px}
+html{scroll-padding-top:70px}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.08;font-weight:800;margin:0 0 8px;text-wrap:balance}
+.meta{color:var(--dim);font-size:14px}
+h2{font-size:23px;line-height:1.2;margin:40px 0 10px;padding-top:14px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+h2 small{font-size:14px;font-weight:700;color:var(--dim);white-space:nowrap}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:68ch}ul,ol{margin:0 0 12px 20px;padding:0}li{margin-bottom:6px}
+.scroll{display:flex;flex-wrap:wrap;gap:6px 14px;margin:16px 0 4px;font-size:14px}
+.scroll a{color:var(--slate);text-decoration:none;font-weight:700}
+@media(min-width:900px){.scroll{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}}
+.time{display:grid;grid-template-columns:3fr 3fr 1.5fr 2fr 6fr 5fr;gap:4px;margin:22px 0 6px}
+.time div{background:var(--soft);border-top:4px solid var(--slate);padding:8px;font-size:13px;line-height:1.3}
+.time b{display:block;font-size:14px}
+.say{border-left:4px solid var(--slate);background:var(--soft);padding:12px 16px;margin:10px 0;border-radius:0 6px 6px 0;font-size:18px}
+.say.q::before{content:"Ask";display:block;font-size:12px;font-weight:800;color:var(--dim);margin-bottom:2px}
+.say.s::before{content:"Say";display:block;font-size:12px;font-weight:800;color:var(--dim);margin-bottom:2px}
+.note{font-size:14px;color:var(--dim)}
+.offer{background:var(--y);color:#101418;padding:20px;border-radius:4px;margin:14px 0}
+.offer h3{margin-top:0;font-size:20px}
+.offer ul{margin-left:18px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0 14px}
+th{text-align:left;padding:9px 10px;border-bottom:2px solid var(--ink)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-weight:700}
+.box{border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:12px 0}
+.lt{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:4px;background:var(--y);color:#101418;font-weight:800;margin-right:8px;flex:none}
+h2:has(.lt){justify-content:flex-start;align-items:center}h2:has(.lt) small{margin-left:auto}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.pillar{border-top:3px solid var(--ink);padding-top:8px}
+.pillar .say{font-size:16px}
+@media(max-width:760px){.pillars{grid-template-columns:1fr}}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+@media(max-width:700px){.time{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:700;color:var(--dim)}td.n{text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1>Sales call script: Hormozi's CLOSER call in 20 minutes, answering their risk, their cost and what's in it for them</h1>
+ <div class="meta">For Kay, on video calls with PTs who've done the scorecard · Client Engine founding offer, closes 12 December 2026</div>
+</header>
+
+<div class="time" aria-label="Call timeline">
+ <div><b>0–3</b>Open, who we are</div>
+ <div><b>C 3–6</b>Clarify</div>
+ <div><b>L 6–7</b>Label</div>
+ <div><b>O 7–9</b>Overview past pain</div>
+ <div><b>S 9–15</b>Sell the vacation</div>
+ <div><b>E · R 15–20</b>Concerns, reinforce</div>
+</div>
+
+<nav class="scroll">
+ <a href="#three">Their 3 questions</a><a href="#masters">How we sell</a><a href="#before">Before</a><a href="#open">Open</a><a href="#c">C Clarify</a><a href="#l">L Label</a><a href="#o">O Past pain</a><a href="#s">S Sell the vacation</a><a href="#e">E Concerns</a><a href="#ladder">Sign-up ladder</a><a href="#r">R Reinforce</a><a href="#after">After</a><a href="#sheet">What we offer</a>
+</nav>
+
+<h2 id="three">The 3 questions every PT is asking, answered</h2>
+<p>Every PT on the call is silently asking: what's my risk, what will it cost me, and what's in it for me? The call answers all three, in their own numbers, before asking for the money.</p>
+<table class="stack">
+ <thead><tr><th>Their question</th><th>Our answer</th></tr></thead>
+ <tbody>
+  <tr><td><b>What's my risk?</b></td><td>Almost none. Money back if more of their enquiries aren't turning into booked consultations within 60 days. Monthly, cancel any time. Nothing to buy or install: we build and run it. Founding price locked for life while they stay.</td></tr>
+  <tr><td><b>What will it cost me?</b></td><td>£199 a month, about £6.50 a day. Doing it themselves would cost about £500 a month in tools and their time; a social media person alone is £300–700. Their time: a 10-minute form and about 20 minutes of set-up with videos.</td></tr>
+  <tr><td><b>What's in it for me?</b></td><td>One more client a month is about £345 a month (2 sessions a week at £40), so it pays for itself nearly twice over. About 20 hours a month back. Clients who stay longer. Every post-Christmas enquiry answered in seconds. A Monday report showing it working.</td></tr>
+ </tbody>
+</table>
+
+<h2 id="masters">How we sell: our 3 master salespeople, built into this call</h2>
+<table class="stack">
+ <thead><tr><th>Master</th><th>What we take from them</th><th>Where it shows up</th></tr></thead>
+ <tbody>
+  <tr><td><b>Jeremy Miner</b> (NEPQ)</td><td>Ask, don't pitch. They talk 70% of the time and convince themselves. Situation, problem, consequence and commitment questions. Calm, curious tone; "this might not be for you". Call objections "concerns".</td><td>C, O and the closing questions</td></tr>
+  <tr><td><b>Brian Tracy</b></td><td>Prepare. Build trust before presenting. Trial closes all the way through ("Does that make sense?"). Answer the top 3 concerns before they come up. Follow up at least 5 times.</td><td>Before the call, L (trial close), E, after the call</td></tr>
+  <tr><td><b>Alex Hormozi</b></td><td>The call follows his CLOSER structure: Clarify, Label, Overview past pain, Sell the vacation, Explain away concerns, Reinforce the decision. Stack the value until £199 looks small; take the risk away with the guarantee; real urgency only (the 12 December set-up deadline).</td><td>The whole call structure, plus S and E</td></tr>
+ </tbody>
+</table>
+<p class="note">Tone (Miner): slow, relaxed, curious. Say closing questions with your voice going down at the end, like a statement, not up like a plea.</p>
+
+<h2 id="before">Before the call <small>2 minutes · Tracy: prepare</small></h2>
+<ul>
+ <li>Open their quiz answers: score, weakest area, enquiries a month, new clients a month, goal, what gets in the way, whether they pay anyone for social media.</li>
+ <li>Have the test phone ready to show the WhatsApp reply live, and the three payment links ready to paste in the chat.</li>
+ <li>If they get 0–4 enquiries a month, lead with content and local clients, not follow-up (see the note in section 3).</li>
+ <li>Have Kay's story ready (section 1), with her real numbers once measured: admin hours before and now, enquiries missed before and now, ad cost per client before and after. Never invent results or testimonials.</li>
+</ul>
+
+<h2 id="open">Open: set the plan, who we are, what it does <small>0–3 min</small></h2>
+<div class="say s">Hi {name}, thanks for doing the scorecard. I've had a look at your answers. The plan for the next 20 minutes: I'll ask a few questions about your business, show you what we'd set up, and if it's a fit I'll tell you exactly what it costs. If it's not a fit, I'll tell you that too. Sound OK?</div>
+<div class="say s">And just so you know, this isn't for every PT. It works best for people who already get enquiries but lose some along the way. So let's see if that's you.</div>
+<h3>Who we are: Kay's story (about 45 seconds)</h3>
+<div class="say s">Quickly, who we are. I'm Kay. I'm a coach myself, I run Yoga by Kay, so I know exactly what it's like trying to train clients and answer messages at the same time.</div>
+<div class="say s">Not long ago I wasn't using AI in my business at all. I was doing everything myself: replying to messages, chasing people, sorting bookings. My business partner Neil builds AI systems for businesses through his company, Black Dragon AI Consulting, and he helped me streamline the whole lot.</div>
+<div class="say s">Now my admin is down to a couple of hours a week, and I don't miss anyone. Every enquiry gets answered straight away, so the money I spend on ads works much harder, because the people it brings in don't slip through. And because I'm not stuck on admin, I can see more clients, so I get paid more. That's what we now set up and run for other PTs.</div>
+<h3>What we do (one sentence)</h3>
+<div class="say s">We make sure every person who enquires about training with you gets an answer in seconds, gets booked in and pays, and then keeps coming back. And we run it all for you.</div>
+<div class="say q">Do you mind if I ask you a few questions to see if what we've built might work for you? Then I can show you it in action.</div>
+<p class="note">Keep the "how it works" detail for the S stage. Here, one sentence is enough.</p>
+
+<h2 id="c"><span class="lt">C</span> Clarify: why they're here and what they want <small>3–6 min · they talk</small></h2>
+<div class="say q">What made you want to get on a call today?</div>
+<div class="say q">Tell me about your business. Where do you train people, and who do you mostly work with?</div>
+<div class="say q">What's your goal for the next few months?</div>
+<div class="say q">Why is that important to you?</div>
+<div class="say q">If the next 12 months went as well as you could imagine, what would your business look like?</div>
+<h3>Get their numbers (you'll need them in L and S)</h3>
+<div class="say q">Roughly how many people enquire in a month: DMs, messages, calls? And how many of those end up paying?</div>
+<div class="say q">What's a client worth to you in a month? Two sessions a week at your price?</div>
+<div class="say q">When someone messages you at 9pm or while you're with a client, what happens? And when a client's block runs out?</div>
+<div class="say q">How much time a week goes on replying, chasing and admin?</div>
+<p class="note">Write down: enquiries a month, clients a month, client value, admin hours. Let them talk 70% of the time (Miner).</p>
+
+<h2 id="l"><span class="lt">L</span> Label: say back where they are and what's in the way <small>6–7 min</small></h2>
+<div class="say s">So it sounds like you're getting about {enquiries} enquiries a month, but only {clients} turn into clients, and you're spending {hours} hours a week on messages and admin. You want {their goal}. And the thing getting in the way is that enquiries aren't being answered and followed up fast enough, and clients drift off when their block ends. Does that sound right?</div>
+<p class="note">Wait for a clear "yes". If they correct you, label it again with their words. This is the first trial close (Tracy).</p>
+<div class="box"><b>If they get very few enquiries (0–4 a month):</b> label it honestly. <div class="say s">So the real gap is getting more people talking to you in the first place. Follow-up helps, but on its own it won't change much yet.</div> Then in S, lead with the content engine and local clients. If it's genuinely not a fit yet, say so.</div>
+
+<h2 id="o"><span class="lt">O</span> Overview past pain: what they've tried <small>7–9 min</small></h2>
+<div class="say s">I'm guessing we're not the first thing you've tried to sort this out.</div>
+<div class="say q">What have you done in the past to get more clients or save time on messages? (Posting more, ads, Calendly, a VA, a booking app, doing it all yourself?)</div>
+<div class="say q">Why didn't that work for you?</div>
+<div class="say q">What did you like about it? What didn't you like?</div>
+<div class="say q">And if nothing changes, and January comes and goes the same way, what does that mean for you?</div>
+<p class="note">Their answers tell you what to avoid. If ads wasted their money, say ours only work because every lead gets answered. If an app was too fiddly, say we run it for them. If a VA was expensive, compare the price.</p>
+
+<h2 id="s"><span class="lt">S</span> Sell the vacation: the outcome, in 3 pillars, then show it <small>9–15 min</small></h2>
+<p class="goal note">Sell where they end up, not how it's built. Three pillars, each one or two sentences and a simple comparison, then the live demo.</p>
+<div class="pillars">
+ <div class="pillar"><b>1. Never miss an enquiry</b><div class="say s">Every DM, message, missed call and quiz gets an answer in seconds, in your voice, day or night, and gets booked in. It's like having a receptionist who never sleeps and never forgets to reply.</div></div>
+ <div class="pillar"><b>2. Booked, paid and turning up</b><div class="say s">They pay when they book, get reminded so they turn up, and after every session they're asked to book the next. It's like a diary that fills itself and chases the money for you.</div></div>
+ <div class="pillar"><b>3. Clients who stay</b><div class="say s">Before a block runs out, they're offered the next one. Happy clients are asked for reviews and referrals, and quiet ones are brought back. It's like plugging the holes in the bucket, so every client you win stays longer.</div></div>
+</div>
+<div class="say s">And you don't install or manage anything. We run it all. You just do the training. Every Monday you get an email showing what came in, who booked and what you earned.</div>
+<div class="say s">And the bit that changed my business most: Neil taught me to use AI myself, for my posts, emails, client check-ins and planning. So every week we run a "Claude for your business" session, and you get our playbook and templates. You'll learn to use it for everything else in your business too.</div>
+<h3>Show it working (3–4 minutes)</h3>
+<ol>
+ <li><b>Pillar 1:</b> pretend to be a new client. The WhatsApp reply arrives within seconds and the AI books the free chat. Then a missed call gets an instant text.</li>
+ <li><b>Pillar 2:</b> the booking confirmation, reminders, payment, and "book your next session".</li>
+ <li><b>Pillar 3:</b> the renewal message at 2 sessions left, the review request, and the Monday numbers email.</li>
+</ol>
+<div class="say q">What do you think? Which part would make the biggest difference for you? How would that change January for you?</div>
+<h3>Doing it yourself vs letting us run it</h3>
+<p class="note">Share your screen and open the offer page (neiltheaussie.github.io/yoga-scorecard/pt/offer/) so they can see this board while you talk it through.</p>
+<table class="stack">
+ <thead><tr><th>What they need</th><th>Doing it yourself</th><th>Client Engine</th></tr></thead>
+ <tbody>
+  <tr><td>Instant replies to Instagram and Facebook DMs and comments</td><td>ManyChat Pro, about £31 a month, set up by them</td><td>Included, set up for them</td></tr>
+  <tr><td>Booking, payments, invoices, texts and follow-ups</td><td>GoHighLevel, about £77 a month, plus learning to build it</td><td>Included, built and run for them</td></tr>
+  <tr><td>AI that answers enquiries and books them in</td><td>AI add-on, about £40–£77 a month</td><td>Included, trained on their messages</td></tr>
+  <tr><td>WhatsApp business messaging</td><td>About £8 a month, plus Meta approval and set-up</td><td>Included, templates approved for them</td></tr>
+  <tr><td>Setting it all up</td><td>Days of evenings learning and building</td><td>Done for them: a 10-minute form and about 20 minutes connecting accounts</td></tr>
+  <tr><td>Replying, chasing, reminding, rebooking</td><td>About 5 hours a week (about £325 a month at a VA's rate)</td><td>Automatic, day and night</td></tr>
+  <tr><td>When something breaks</td><td>They fix it</td><td>We fix it, with 3 live help sessions a week</td></tr>
+  <tr><td>Learning AI for their business</td><td>YouTube and trial and error</td><td>Bonus: weekly Claude session, playbook and templates</td></tr>
+  <tr><td><b>Every month</b></td><td><b>About £500, plus their evenings</b></td><td><b>£199 founding price</b></td></tr>
+  <tr><td><b>One extra client</b></td><td colspan="2"><b>About £345 a month to them, nearly twice what it costs</b></td></tr>
+ </tbody>
+</table>
+<div class="say q">Have you ever looked at setting any of this up yourself? How far did you get?</div>
+<div class="say s">Most PTs who try get ManyChat working, then stall on the rest. Doing it yourself is about £500 a month and your evenings, and you're the one fixing it when it breaks. With us it's £199, it's built for you, and we fix it.</div>
+<p class="note">If they already pay for one of these tools (Calendly, a booking app, ManyChat), name it: "That's one less thing to pay for, because it's all in here."</p>
+<h3>The offer (founding offer, closes 12 December)</h3>
+<div class="offer">
+ <h3>Your Client Engine: we run it all for you</h3>
+ <ul>
+  <li>AI that answers every enquiry in seconds on WhatsApp, text, Instagram and Facebook, in your voice, and books the free chat</li>
+  <li>Follow-ups and reminders by text, WhatsApp and email</li>
+  <li>Bookings and payments: booking link, payment at booking, automatic invoices, next session booked after every session</li>
+  <li>Keeping clients: progress check-ins, renewals, reviews, referrals and win-back</li>
+  <li>Monday numbers, sales training and your own client quiz</li>
+  <li>3 live help sessions a week and the members' WhatsApp group</li>
+  <li><b>Bonus: learn to use Claude (AI) in your own business.</b> A weekly "Claude for your business" session, plus our playbook, prompt library and templates. Your onboarding answers become your "Business Brain", so Claude already knows your business from day one.</li>
+ </ul>
+</div>
+<table class="stack">
+ <thead><tr><th>Option</th><th>What it covers</th><th class="n">Price</th></tr></thead>
+ <tbody>
+  <tr><td>Monthly</td><td>Everything above, founding price locked for life</td><td class="n">£199 a month</td></tr>
+  <tr><td>3 months upfront</td><td>December to February, then £199 a month</td><td class="n">£497 (instead of £597)</td></tr>
+  <tr><td>6 months upfront</td><td>Six months, plus the content engine free for those 6 months</td><td class="n">£897 (instead of £1,194)</td></tr>
+ </tbody>
+</table>
+<div class="say s">So, as you saw on the board: doing it yourself is about £500 a month, and one extra client is about £345 a month to you. Your founding price is £199. If you join by 12 December, we set it all up before Christmas, so you're ready for the post-Christmas rush. And if more of your enquiries aren't turning into booked consultations within 60 days, you get your money back.</div>
+<div class="say s">Why the deadline? Setting each PT up takes a few days, and we want everyone live before 1 January.</div>
+<div class="say q">Do you feel like this could be what gets you ready for January?</div>
+<div class="say q">Based on what you've told me, I'd suggest {option}. Which one feels right for you: monthly, 3 months or 6 months?</div>
+<p class="note">Then stop talking and wait. Say closing questions with your voice going down, like a statement (Miner). If they say yes, paste the payment link in the chat and stay on while they pay, then go to R. If they hesitate, go to E.</p>
+
+<h2 id="e"><span class="lt">E</span> Explain away concerns <small>15–19 min</small></h2>
+<p class="note">Every concern comes down to one of three things: their circumstances, other people, or themselves. Start with "That's a fair concern", ask a question back, then answer. If it still isn't a yes, step down the sign-up ladder below. Nobody leaves without signing up to something.</p>
+<h3>Circumstances: time and money</h3>
+<table class="stack">
+ <thead><tr><th>They say</th><th>You say</th></tr></thead>
+ <tbody>
+  <tr><td>"I don't have time."</td><td>That's exactly why it exists. We build and run it; your part is a 10-minute form and about 20 minutes of set-up with videos. After that it gives you hours back every week.</td></tr>
+  <tr><td>"It's too expensive."</td><td>Fair. What's one new client worth to you a month? If it brings in one, it's paid for itself nearly twice over. And if your bookings don't go up in 60 days, you get your money back.</td></tr>
+  <tr><td>"I have no money right now."</td><td>That's a fair concern. Try it free for 7 days and see what it brings in. If it books you even one new client, it's paid for itself.</td></tr>
+ </tbody>
+</table>
+<h3>Other people</h3>
+<table class="stack">
+ <thead><tr><th>They say</th><th>You say</th></tr></thead>
+ <tbody>
+  <tr><td>"I need to check with my partner."</td><td>Makes sense. What do you think they'd want to know? (Answer it.) If it helps, start the 7-day free trial today so you can show them it working, rather than describing it.</td></tr>
+  <tr><td>"My gym or studio owner would need to agree."</td><td>It runs on your own phone number, Instagram and booking link, so it's your business, not the gym's. Does that change things?</td></tr>
+ </tbody>
+</table>
+<h3>Themselves: not ready, not sure</h3>
+<table class="stack">
+ <thead><tr><th>They say</th><th>You say</th></tr></thead>
+ <tbody>
+  <tr><td>"I need to think about it."</td><td>Of course. What's the bit you're not sure about: the money, whether it'll work for you, or the time? (Whatever it is, the 7-day free trial lets them find out without risk.)</td></tr>
+  <tr><td>"I'm not techy."</td><td>You don't need to be. We build and run it, with a video for each step.</td></tr>
+  <tr><td>"Will it sound like a robot?"</td><td>It learns from messages you've actually sent, so it sounds like you, and you can read and take over any chat.</td></tr>
+  <tr><td>"I tried something like this before and it didn't work."</td><td>What happened? (Listen.) Most tools give you software and leave you to it. We run it for you, and if it doesn't work, you get your money back.</td></tr>
+  <tr><td>"I already use Calendly or another app."</td><td>Your bookings move into the system, so payment, reminders and rebooking all work together. One less thing to pay for.</td></tr>
+  <tr><td>"I don't get many enquiries."</td><td>Then the first job is more enquiries: the content engine and local clients. I'd rather tell you that than sell you something that won't work yet.</td></tr>
+  <tr><td>"I'll do it in January."</td><td>The rush starts on 1 January, and setting up takes a few days. The founding price and Christmas set-up close on 12 December.</td></tr>
+  <tr><td>"Can I cancel?"</td><td>Yes, monthly. The founding price stays yours for as long as you stay.</td></tr>
+ </tbody>
+</table>
+
+<h2 id="ladder">Everyone leaves with something: the sign-up ladder</h2>
+<p>Start at the top and step down only when they tell you why the step above doesn't fit.</p>
+<table class="stack">
+ <thead><tr><th>If they say…</th><th>Offer</th><th>What they get</th></tr></thead>
+ <tbody>
+  <tr><td>"I'm in" and want the best deal</td><td><b>6 months upfront, £897</b></td><td>Core package plus the content engine free for 6 months</td></tr>
+  <tr><td>"I'm in" but want to keep it simpler</td><td><b>3 months upfront, £497</b></td><td>Core package, December to February</td></tr>
+  <tr><td>"I'd rather pay monthly"</td><td><b>Monthly, £199</b></td><td>Core package, founding price locked for life, cancel any time</td></tr>
+  <tr><td>"I want more enquiries, not just follow-up" and has some budget</td><td><b>Core + ads for their own clients</b> (£199 + £79, plus their ad spend)</td><td>"Let's run some ads and see what happens." Our system answers and books every lead.</td></tr>
+  <tr><td>"I get very few enquiries"</td><td><b>Core + content engine</b> (£199 + £99), or join the local clients list</td><td>Content to bring people in, and follow-up so none slip through</td></tr>
+  <tr><td>"I have no money right now" or "I'm not sure it'll work for me"</td><td><b>7-day free trial</b></td><td>The AI answers and follows up their enquiries for 7 days. Then £199 a month unless they cancel.</td></tr>
+ </tbody>
+</table>
+<div class="say s">I hear you. How about this: try it free for 7 days. We'll switch it on, and you'll see every enquiry answered and followed up. If it's not for you, cancel before the 7 days are up and you pay nothing.</div>
+<div class="box"><b>Trial rules (suggested):</b> card details taken at sign-up, so it carries on at £199 a month after 7 days unless they cancel; founding price kept if they started before 12 December. Replies and follow-ups switch on first, so they see results within the week. A day-5 message shows what it's done so far.</div>
+
+<h2 id="r"><span class="lt">R</span> Reinforce the decision: straight after they pay <small>19–20 min</small></h2>
+<div class="say s">Brilliant, welcome aboard. You've made a really good call. In January you'll be the PT who answers everyone first.</div>
+<div class="say s">Here's exactly what happens next. In the next few minutes you'll get a welcome message and a 10-minute form, so we can set it up in your voice. Then 5 short set-up steps, each with a video, about 20 minutes in total. You'll be live within about 3 working days, well before Christmas. And you can ask anything in the members' WhatsApp group or the live help sessions.</div>
+<div class="say q">Is there anything you'd like me to explain before I let you go?</div>
+<p class="note">This stops buyer's remorse before onboarding starts. Never skip it, even on a free trial.</p>
+
+<h2 id="after">After the call</h2>
+<ul>
+ <li><b>Paid or trial started:</b> nothing else to do. The welcome and onboarding form go out automatically.</li>
+ <li><b>Not yet:</b> move them to "Call held" in the pipeline and note their concern and which type it was (circumstances, other people or themselves).</li>
+ <li><b>Follow up at least 5 times (Tracy):</b> recap within 24 hours, demo clip on day 2, a relevant result on day 4, deadline reminder on 10 December, last call on 11 December.</li>
+ <li><b>Not a fit:</b> tag "Not now", say why in the notes.</li>
+ <li>Write down any new concern; it goes into the AI setter and the demo later.</li>
+</ul>
+
+<h2 id="sheet">What we offer, in full (one page to share)</h2>
+<table class="stack">
+ <thead><tr><th>Part</th><th>What's in it</th><th class="n">Price</th></tr></thead>
+ <tbody>
+  <tr><td><b>Core package</b></td><td>AI setter on WhatsApp and text; Instagram and DM replies; follow-ups and reminders by text, WhatsApp and email; bookings and payments; keeping clients (progress, renewals, reviews, referrals, win-back); Monday numbers; AI writing in your voice; sales training; your own client quiz; 3 live help sessions a week; members' WhatsApp group; bonus: weekly "Claude for your business" session with our playbook, prompt library and templates</td><td class="n">£199/month founding (by 12 December), then £299/month</td></tr>
+  <tr><td>Founding 3 months</td><td>Core package, December to February</td><td class="n">£497 upfront</td></tr>
+  <tr><td>Founding 6 months</td><td>Core package plus content engine, 6 months</td><td class="n">£897 upfront</td></tr>
+  <tr><td>Content engine</td><td>12–20 scripts a month, your clips edited into reels</td><td class="n">£99/month</td></tr>
+  <tr><td>Ads for your own clients</td><td>Lead ads to your quiz with a weekly report (ad spend extra)</td><td class="n">£79/month</td></tr>
+  <tr><td>Website</td><td>Self-serve site with booking and your quiz</td><td class="n">£49/month</td></tr>
+  <tr><td>Replace your social media person</td><td>Content, posting, replies and follow-up</td><td class="n">To confirm</td></tr>
+  <tr><td>Local clients</td><td>Men aged 35–60 near you, once your town opens</td><td class="n">£149/month + £15–30 per client, or £499/month</td></tr>
+ </tbody>
+</table>
+<div class="box"><b>Guarantee:</b> if more of your enquiries don't turn into booked consultations within 60 days, you get your money back. <b>What we don't do:</b> your training programmes and coaching; they stay with you.</div>
+
+<footer>Prepared 29 November 2026. Prices and the guarantee match the agreed plan; the "replace your social media person" price is still to be decided. Replace {name}, {value}, {hours} and {option} with the PT's own answers on the call.</footer>
+</div>
+</body>
+</html>
